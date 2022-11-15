@@ -33,6 +33,8 @@ class QualityCheckViewController: BaseViewController {
         // Do any additional setup after loading the view.
     }
     
+    
+    
     func isValidated() -> Bool {
         guard self.centerToCenterTxt.text!.count > 0 else {return false}
         guard self.FlangeThicknessTxt.text!.count > 0 else {return false}
@@ -41,6 +43,8 @@ class QualityCheckViewController: BaseViewController {
         guard self.rodThicknessText.text!.count > 0 else {return false}
         return true
     }
+    
+    
     
     func paramGenerator() -> [String:Any] {
         return [ "serial_no" : code,
@@ -58,6 +62,7 @@ class QualityCheckViewController: BaseViewController {
                  "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
         ]
     }
+    
     
     func uploadScan() {
         self.loadingView.isHidden = false
@@ -85,9 +90,13 @@ class QualityCheckViewController: BaseViewController {
         }
     }
     
+    
+    
     @IBAction func cancelButtonDidPressed(_ sender: UIButton) {
         self.dismiss(animated: true, completion: nil)
     }
+    
+    
     
     @IBAction func submitButtonDidPressed(_ sender: UIButton) {
         if self.isValidated() {

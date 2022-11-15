@@ -9,6 +9,12 @@ target 'SOP' do
 pod 'BarcodeScanner'
 pod 'IQKeyboardManagerSwift'
 pod 'lottie-ios'
- pod 'SwiftKeychainWrapper'
- pod 'SwiftMoment'
+pod 'CropViewController'
+pod 'SwiftKeychainWrapper'
+pod 'SwiftMoment'
+pod 'DropDown'
+pod 'Alamofire', '~> 4.7'
+
+
+
 end

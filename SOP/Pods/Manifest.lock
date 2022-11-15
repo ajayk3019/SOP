@@ -1,12 +1,18 @@
 PODS:
+  - Alamofire (4.9.1)
   - BarcodeScanner (4.1.3)
+  - CropViewController (2.6.1)
+  - DropDown (2.3.13)
   - IQKeyboardManagerSwift (6.4.0)
   - lottie-ios (3.1.9)
   - SwiftKeychainWrapper (4.0.1)
   - SwiftMoment (0.7)
 
 DEPENDENCIES:
+  - Alamofire (~> 4.7)
   - BarcodeScanner
+  - CropViewController
+  - DropDown
   - IQKeyboardManagerSwift
   - lottie-ios
   - SwiftKeychainWrapper
@@ -14,19 +20,25 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - Alamofire
     - BarcodeScanner
+    - CropViewController
+    - DropDown
     - IQKeyboardManagerSwift
     - lottie-ios
     - SwiftKeychainWrapper
     - SwiftMoment
 
 SPEC CHECKSUMS:
+  Alamofire: 85e8a02c69d6020a0d734f6054870d7ecb75cf18
   BarcodeScanner: fce1ad2b3f28286b1ab5091fe0979789618bee27
+  CropViewController: 58fb440f30dac788b129d2a1f24cffdcb102669c
+  DropDown: 8a2116376c1981888557f72ec2ffc9a5e0e456ec
   IQKeyboardManagerSwift: ed9b04ee0e3067ffba543283462d619f944b05e5
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   SwiftKeychainWrapper: 807ba1d63c33a7d0613288512399cd1eda1e470c
   SwiftMoment: dc6dd27012e267819104cbb03f74ff9192dd0b42
 
-PODFILE CHECKSUM: 8cd88f99cce05716e7871954c77bf02dba7e5b9e
+PODFILE CHECKSUM: a59c31ac2aa98c3bfc02ab37970c8b3b451763bb
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.11.3

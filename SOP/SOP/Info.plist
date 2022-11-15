@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>SOP MANUFACTURING</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -37,6 +37,8 @@
 	<string>SOP wants to take location to upload barcode</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>SOP wants to take location to upload barcode</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>SOP wants to use Gallary to upload server</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

@@ -29,7 +29,7 @@ class NetwokHandler: NSObject {
     
     static func get(url: UrlPaths, completion: @escaping RequestComplitionBlock) {
         let urlString  = url.urlString
-        
+        print("URL :===\(urlString)")
         let requestUrl:URL = URL(string: urlString.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed)!)!
         
         let request = URLRequest(url: requestUrl)
@@ -40,6 +40,7 @@ class NetwokHandler: NSObject {
     
     static func requestGenerator(url: UrlPaths, object: JSON, method: HttpMethod) -> URLRequest {
         var request = URLRequest(url: url.apiUrl)
+        print("URL :===\(url.apiUrl)")
         request.httpMethod = method.rawValue
         
         do {

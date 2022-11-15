@@ -85,21 +85,39 @@ class LoginViewController: BaseViewController, UITextFieldDelegate {
                 "password"  : self.passwordTextField.text ?? ""]
     }
     
+    
     func responseHandler(data: JSON) {
         if let data = data["data"] as? Dictionary {
             if let userId = data["id"] as? Int {
                 let stageName = data["name"] as? String
                 let stage = data["stages"] as? [[String:Any]] ?? []
-                let priority = stage[0]["priority"] as? Int ?? 0
-                UserDefaults.standard.set("\(priority)",
-                                          forKey: "kUserStage")
-                UserDefaults.standard.set("\(userId)", forKey: "kUserId")
-                UserDefaults.standard.set(stageName, forKey: "stageName")
-                self.performSegue(withIdentifier: "LoginToHome",
-                                  sender: nil)
+                var prioritystage = Int()
+                if stage.count > 0  {
+                    let priority = stage[0]["priority"] as? Int ?? 0
+                    prioritystage = priority
+                      UserDefaults.standard.set("\(priority)",
+                                              forKey: "kUserStage")
+    //                  UserDefaults.standard.set("1", forKey: "kUserStage")
+                      UserDefaults.standard.set("\(userId)", forKey: "kUserId")
+                      UserDefaults.standard.set(stageName, forKey: "stageName")
+                } else {
+                    prioritystage = 1
+                    UserDefaults.standard.set("1", forKey: "kUserStage")
+                    UserDefaults.standard.set("\(userId)", forKey: "kUserId")
+                }
+                
+                if prioritystage == 1 {
+                    let vc = self.storyboard?.instantiateViewController(withIdentifier: "AddStockVC") as! AddStockVC
+                    self.navigationController?.pushViewController(vc, animated: true)
+                } else {
+                    self.performSegue(withIdentifier: "LoginToHome",
+                                      sender: nil)
+                }
             }
         }
     }
+    
+    
     
     //MARK:- TextField Delegate
     

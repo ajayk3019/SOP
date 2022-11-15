@@ -21,6 +21,14 @@
 		4D0801202414D12D001A7AF5 /* QualityCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */; };
 		B15917DA25527E5900DAB2E6 /* NewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15917D925527E5900DAB2E6 /* NewViewController.swift */; };
 		B15917DC2552B7C700DAB2E6 /* 8370-loading.json in Resources */ = {isa = PBXBuildFile; fileRef = B15917DB2552B7C700DAB2E6 /* 8370-loading.json */; };
+		B70612A12908484B00EA695F /* UploadInspectionReportVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */; };
+		B7063C8C28C906DC008B5BAE /* AddStockVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7063C8B28C906DC008B5BAE /* AddStockVC.swift */; };
+		B711C15B28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B711C15A28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift */; };
+		B7168B0928CAE70F00E8B0DC /* UpdateStockDetailsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */; };
+		B7168B0B28CAE74600E8B0DC /* TextFieldTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0A28CAE74600E8B0DC /* TextFieldTableCell.swift */; };
+		B7168B0D28CAE77900E8B0DC /* SelectImageTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0C28CAE77900E8B0DC /* SelectImageTableCell.swift */; };
+		B72BE18828CDBE0500A54678 /* DropdownTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72BE18728CDBE0500A54678 /* DropdownTableCell.swift */; };
+		B72BE18A28CE3FC000A54678 /* CommonClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72BE18928CE3FBF00A54678 /* CommonClass.swift */; };
 		D686C82F1BF94CCDCB369643 /* Pods_SOP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA73186D6D499F39B34F0248 /* Pods_SOP.framework */; };
 /* End PBXBuildFile section */
 
@@ -43,6 +51,14 @@
 		AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.debug.xcconfig"; sourceTree = "<group>"; };
 		B15917D925527E5900DAB2E6 /* NewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewViewController.swift; sourceTree = "<group>"; };
 		B15917DB2552B7C700DAB2E6 /* 8370-loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "8370-loading.json"; sourceTree = "<group>"; };
+		B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadInspectionReportVC.swift; sourceTree = "<group>"; };
+		B7063C8B28C906DC008B5BAE /* AddStockVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddStockVC.swift; sourceTree = "<group>"; };
+		B711C15A28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IBdesigable+UIView+Extenstion.swift"; sourceTree = "<group>"; };
+		B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateStockDetailsVC.swift; sourceTree = "<group>"; };
+		B7168B0A28CAE74600E8B0DC /* TextFieldTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldTableCell.swift; sourceTree = "<group>"; };
+		B7168B0C28CAE77900E8B0DC /* SelectImageTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectImageTableCell.swift; sourceTree = "<group>"; };
+		B72BE18728CDBE0500A54678 /* DropdownTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropdownTableCell.swift; sourceTree = "<group>"; };
+		B72BE18928CE3FBF00A54678 /* CommonClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonClass.swift; sourceTree = "<group>"; };
 		EA73186D6D499F39B34F0248 /* Pods_SOP.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SOP.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -79,6 +95,9 @@
 			isa = PBXGroup;
 			children = (
 				4083367121692EC800961076 /* ScanHistoryTableViewCell.swift */,
+				B7168B0A28CAE74600E8B0DC /* TextFieldTableCell.swift */,
+				B7168B0C28CAE77900E8B0DC /* SelectImageTableCell.swift */,
+				B72BE18728CDBE0500A54678 /* DropdownTableCell.swift */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -111,6 +130,7 @@
 				40C1C4D52166719D000E7B76 /* Controllers */,
 				4083367021692EA600961076 /* Cells */,
 				40C1C4D92166724D000E7B76 /* Network-Client */,
+				B711C15928C992A200C4434E /* AppUtitlity */,
 				40C1C4D7216671E9000E7B76 /* Resources */,
 				40C1C4CE2166715E000E7B76 /* Info.plist */,
 			);
@@ -131,7 +151,10 @@
 			children = (
 				4043B82F2168891A000FE348 /* BaseViewController.swift */,
 				40C1C4C42166715C000E7B76 /* LoginViewController.swift */,
+				B7063C8B28C906DC008B5BAE /* AddStockVC.swift */,
+				B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */,
 				4083366E2169264D00961076 /* HomeViewController.swift */,
+				B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */,
 				40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */,
 				4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */,
 				B15917D925527E5900DAB2E6 /* NewViewController.swift */,
@@ -161,6 +184,15 @@
 				4043B82D21687816000FE348 /* NetworkHandler.swift */,
 			);
 			path = "Network-Client";
+			sourceTree = "<group>";
+		};
+		B711C15928C992A200C4434E /* AppUtitlity */ = {
+			isa = PBXGroup;
+			children = (
+				B711C15A28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift */,
+				B72BE18928CE3FBF00A54678 /* CommonClass.swift */,
+			);
+			path = AppUtitlity;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -278,12 +310,20 @@
 			files = (
 				4043B8302168891A000FE348 /* BaseViewController.swift in Sources */,
 				40C1C4C52166715C000E7B76 /* LoginViewController.swift in Sources */,
+				B7168B0D28CAE77900E8B0DC /* SelectImageTableCell.swift in Sources */,
+				B7168B0B28CAE74600E8B0DC /* TextFieldTableCell.swift in Sources */,
 				40FFF14A22C13E4900E39584 /* RadiatorVolumeViewController.swift in Sources */,
 				4043B82C2168773E000FE348 /* UrlPaths.swift in Sources */,
 				40C1C4C32166715C000E7B76 /* AppDelegate.swift in Sources */,
+				B72BE18828CDBE0500A54678 /* DropdownTableCell.swift in Sources */,
+				B7168B0928CAE70F00E8B0DC /* UpdateStockDetailsVC.swift in Sources */,
+				B70612A12908484B00EA695F /* UploadInspectionReportVC.swift in Sources */,
 				4043B82E21687816000FE348 /* NetworkHandler.swift in Sources */,
 				4D0801202414D12D001A7AF5 /* QualityCheckViewController.swift in Sources */,
+				B7063C8C28C906DC008B5BAE /* AddStockVC.swift in Sources */,
 				B15917DA25527E5900DAB2E6 /* NewViewController.swift in Sources */,
+				B72BE18A28CE3FC000A54678 /* CommonClass.swift in Sources */,
+				B711C15B28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift in Sources */,
 				4083366F2169264D00961076 /* HomeViewController.swift in Sources */,
 				4083367221692EC800961076 /* ScanHistoryTableViewCell.swift in Sources */,
 			);
@@ -437,12 +477,12 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 82C286PF6Y;
 				INFOPLIST_FILE = SOP/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.15;
+				MARKETING_VERSION = 2.34;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sparkle.manufacturing.sop.stock;
 				PRODUCT_NAME = "SOP MANUFACTURING";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -461,12 +501,12 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 82C286PF6Y;
 				INFOPLIST_FILE = SOP/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.15;
+				MARKETING_VERSION = 2.34;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sparkle.manufacturing.sop.stock;
 				PRODUCT_NAME = "SOP MANUFACTURING";
 				PROVISIONING_PROFILE_SPECIFIER = "";
