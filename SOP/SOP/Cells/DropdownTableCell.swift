@@ -48,7 +48,7 @@ class DropdownTableCell: UITableViewCell {
         } else if getrowMaterialType == "Pipe Wall Thickness" {
             selectDropDown.dataSource = ["2", "3", "3.5", "4.2"]
         } else if getrowMaterialType == "Stage" {
-            selectDropDown.dataSource = ["12", "13", "14", "15", "16"]
+            selectDropDown.dataSource = ["12", "13", "14", "15", "16", "18"]
         } else if getrowMaterialType == "Diameter" {
             selectDropDown.dataSource = ["1", "2", "3", "4", "5","10"]
         }

@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,6 +19,50 @@
 		40C1C4CD2166715E000E7B76 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4CB2166715E000E7B76 /* LaunchScreen.storyboard */; };
 		40FFF14A22C13E4900E39584 /* RadiatorVolumeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */; };
 		4D0801202414D12D001A7AF5 /* QualityCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */; };
+		82D730102D2143A3000A17A8 /* SubmitStoreInfoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */; };
+		82D730112D2143A3000A17A8 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82F2168891A000FE348 /* BaseViewController.swift */; };
+		82D730122D2143A3000A17A8 /* ImageCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C92FE22AF40B8500DF61A6 /* ImageCollectionCell.swift */; };
+		82D730132D2143A3000A17A8 /* PrimerDetailsUpdateVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B750F6932CA3263F00A81646 /* PrimerDetailsUpdateVC.swift */; };
+		82D730142D2143A3000A17A8 /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40C1C4C42166715C000E7B76 /* LoginViewController.swift */; };
+		82D730152D2143A3000A17A8 /* Stage10PlumImageVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72674152A0421FA0026FAA2 /* Stage10PlumImageVC.swift */; };
+		82D730162D2143A3000A17A8 /* SelectImageTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0C28CAE77900E8B0DC /* SelectImageTableCell.swift */; };
+		82D730172D2143A3000A17A8 /* TextFieldTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0A28CAE74600E8B0DC /* TextFieldTableCell.swift */; };
+		82D730182D2143A3000A17A8 /* RadiatorVolumeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */; };
+		82D730192D2143A3000A17A8 /* UrlPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82B2168773E000FE348 /* UrlPaths.swift */; };
+		82D7301A2D2143A3000A17A8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40C1C4C22166715C000E7B76 /* AppDelegate.swift */; };
+		82D7301B2D2143A3000A17A8 /* DropdownTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72BE18728CDBE0500A54678 /* DropdownTableCell.swift */; };
+		82D7301C2D2143A3000A17A8 /* CheckOutStage22VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72D553029673DF400CDE544 /* CheckOutStage22VC.swift */; };
+		82D7301D2D2143A3000A17A8 /* UpdateStockDetailsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */; };
+		82D7301E2D2143A3000A17A8 /* StoreTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981742B6E5127004A68D4 /* StoreTableCell.swift */; };
+		82D7301F2D2143A3000A17A8 /* Stage19UploadVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7371ECC2B2377E800E8675A /* Stage19UploadVC.swift */; };
+		82D730202D2143A3000A17A8 /* UploadInspectionReportVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */; };
+		82D730212D2143A3000A17A8 /* NetworkHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82D21687816000FE348 /* NetworkHandler.swift */; };
+		82D730222D2143A3000A17A8 /* QualityCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */; };
+		82D730232D2143A3000A17A8 /* ShowDashBoardVC2.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74B4EF529FADAF20086FAC6 /* ShowDashBoardVC2.swift */; };
+		82D730242D2143A3000A17A8 /* EmployelistVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F12AF2BE0500A48412 /* EmployelistVC.swift */; };
+		82D730252D2143A3000A17A8 /* SelectStage1Option.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78B8B602B4A7A82007BCD97 /* SelectStage1Option.swift */; };
+		82D730262D2143A3000A17A8 /* DashboardHeaderCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74B4EF729FADC940086FAC6 /* DashboardHeaderCell.swift */; };
+		82D730272D2143A3000A17A8 /* EmpDocumentUploadVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C92FE02AF2DC0E00DF61A6 /* EmpDocumentUploadVC.swift */; };
+		82D730282D2143A3000A17A8 /* AddStockVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7063C8B28C906DC008B5BAE /* AddStockVC.swift */; };
+		82D730292D2143A3000A17A8 /* PrimerTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B750F6952CA329C800A81646 /* PrimerTableCell.swift */; };
+		82D7302A2D2143A3000A17A8 /* EmployeetableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F32AF2C3D000A48412 /* EmployeetableCell.swift */; };
+		82D7302B2D2143A3000A17A8 /* SelectLoginTypeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B76FAB67295E8F0000319047 /* SelectLoginTypeVC.swift */; };
+		82D7302C2D2143A3000A17A8 /* NewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15917D925527E5900DAB2E6 /* NewViewController.swift */; };
+		82D7302D2D2143A3000A17A8 /* CommonClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72BE18928CE3FBF00A54678 /* CommonClass.swift */; };
+		82D7302E2D2143A3000A17A8 /* Stage22DashBoardVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7313A0529632E1100BE9C93 /* Stage22DashBoardVC.swift */; };
+		82D7302F2D2143A3000A17A8 /* IBdesigable+UIView+Extenstion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B711C15A28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift */; };
+		82D730302D2143A3000A17A8 /* ConsumableInsertVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78B8B622B4A7E33007BCD97 /* ConsumableInsertVC.swift */; };
+		82D730312D2143A3000A17A8 /* Stage22TableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7313A0829632EA400BE9C93 /* Stage22TableCell.swift */; };
+		82D730322D2143A3000A17A8 /* EnterInvoiceGeneratorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7313A0A29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift */; };
+		82D730332D2143A3000A17A8 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4083366E2169264D00961076 /* HomeViewController.swift */; };
+		82D730342D2143A3000A17A8 /* ScanHistoryTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4083367121692EC800961076 /* ScanHistoryTableViewCell.swift */; };
+		82D730352D2143A3000A17A8 /* StoreDashBoardVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */; };
+		82D730362D2143A3000A17A8 /* EmployeeDetailsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F52AF2CA2A00A48412 /* EmployeeDetailsVC.swift */; };
+		82D730382D2143A3000A17A8 /* Pods_SOP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA73186D6D499F39B34F0248 /* Pods_SOP.framework */; };
+		82D7303A2D2143A3000A17A8 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4CB2166715E000E7B76 /* LaunchScreen.storyboard */; };
+		82D7303B2D2143A3000A17A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4C92166715E000E7B76 /* Assets.xcassets */; };
+		82D7303C2D2143A3000A17A8 /* 8370-loading.json in Resources */ = {isa = PBXBuildFile; fileRef = B15917DB2552B7C700DAB2E6 /* 8370-loading.json */; };
+		82D7303D2D2143A3000A17A8 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4C62166715C000E7B76 /* Main.storyboard */; };
 		B15917DA25527E5900DAB2E6 /* NewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15917D925527E5900DAB2E6 /* NewViewController.swift */; };
 		B15917DC2552B7C700DAB2E6 /* 8370-loading.json in Resources */ = {isa = PBXBuildFile; fileRef = B15917DB2552B7C700DAB2E6 /* 8370-loading.json */; };
 		B70612A12908484B00EA695F /* UploadInspectionReportVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */; };
@@ -27,8 +71,31 @@
 		B7168B0928CAE70F00E8B0DC /* UpdateStockDetailsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */; };
 		B7168B0B28CAE74600E8B0DC /* TextFieldTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0A28CAE74600E8B0DC /* TextFieldTableCell.swift */; };
 		B7168B0D28CAE77900E8B0DC /* SelectImageTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7168B0C28CAE77900E8B0DC /* SelectImageTableCell.swift */; };
+		B72674162A0421FA0026FAA2 /* Stage10PlumImageVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72674152A0421FA0026FAA2 /* Stage10PlumImageVC.swift */; };
 		B72BE18828CDBE0500A54678 /* DropdownTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72BE18728CDBE0500A54678 /* DropdownTableCell.swift */; };
 		B72BE18A28CE3FC000A54678 /* CommonClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72BE18928CE3FBF00A54678 /* CommonClass.swift */; };
+		B72D553129673DF400CDE544 /* CheckOutStage22VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72D553029673DF400CDE544 /* CheckOutStage22VC.swift */; };
+		B7313A0629632E1100BE9C93 /* Stage22DashBoardVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7313A0529632E1100BE9C93 /* Stage22DashBoardVC.swift */; };
+		B7313A0929632EA400BE9C93 /* Stage22TableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7313A0829632EA400BE9C93 /* Stage22TableCell.swift */; };
+		B7313A0B29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7313A0A29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift */; };
+		B7371ECD2B2377E800E8675A /* Stage19UploadVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7371ECC2B2377E800E8675A /* Stage19UploadVC.swift */; };
+		B73B44F22AF2BE0500A48412 /* EmployelistVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F12AF2BE0500A48412 /* EmployelistVC.swift */; };
+		B73B44F42AF2C3D000A48412 /* EmployeetableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F32AF2C3D000A48412 /* EmployeetableCell.swift */; };
+		B73B44F62AF2CA2A00A48412 /* EmployeeDetailsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F52AF2CA2A00A48412 /* EmployeeDetailsVC.swift */; };
+		B74B4EF629FADAF20086FAC6 /* ShowDashBoardVC2.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74B4EF529FADAF20086FAC6 /* ShowDashBoardVC2.swift */; };
+		B74B4EF829FADC940086FAC6 /* DashboardHeaderCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74B4EF729FADC940086FAC6 /* DashboardHeaderCell.swift */; };
+		B750F6942CA3263F00A81646 /* PrimerDetailsUpdateVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B750F6932CA3263F00A81646 /* PrimerDetailsUpdateVC.swift */; };
+		B750F6962CA329C800A81646 /* PrimerTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B750F6952CA329C800A81646 /* PrimerTableCell.swift */; };
+		B76FAB68295E8F0000319047 /* SelectLoginTypeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B76FAB67295E8F0000319047 /* SelectLoginTypeVC.swift */; };
+		B78B8B612B4A7A82007BCD97 /* SelectStage1Option.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78B8B602B4A7A82007BCD97 /* SelectStage1Option.swift */; };
+		B78B8B632B4A7E33007BCD97 /* ConsumableInsertVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78B8B622B4A7E33007BCD97 /* ConsumableInsertVC.swift */; };
+		B7A000642E14440200C84F2A /* UpdateStage8VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A000632E14440200C84F2A /* UpdateStage8VC.swift */; };
+		B7A000652E14440200C84F2A /* UpdateStage8VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A000632E14440200C84F2A /* UpdateStage8VC.swift */; };
+		B7C92FE12AF2DC0E00DF61A6 /* EmpDocumentUploadVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C92FE02AF2DC0E00DF61A6 /* EmpDocumentUploadVC.swift */; };
+		B7C92FE32AF40B8500DF61A6 /* ImageCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C92FE22AF40B8500DF61A6 /* ImageCollectionCell.swift */; };
+		B7E981732B6E45E6004A68D4 /* StoreDashBoardVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */; };
+		B7E981752B6E5127004A68D4 /* StoreTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981742B6E5127004A68D4 /* StoreTableCell.swift */; };
+		B7E981772B6E713C004A68D4 /* SubmitStoreInfoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */; };
 		D686C82F1BF94CCDCB369643 /* Pods_SOP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA73186D6D499F39B34F0248 /* Pods_SOP.framework */; };
 /* End PBXBuildFile section */
 
@@ -48,6 +115,8 @@
 		40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadiatorVolumeViewController.swift; sourceTree = "<group>"; };
 		4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QualityCheckViewController.swift; sourceTree = "<group>"; };
 		623C9554DA3F88E850A794E2 /* Pods-SOP.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.release.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.release.xcconfig"; sourceTree = "<group>"; };
+		82D730422D2143A3000A17A8 /* SOP copy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SOP copy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		82D730432D2143A3000A17A8 /* SOP copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "SOP copy-Info.plist"; path = "/Users/nehagupta/Desktop/SOP-new live/SOP/SOP copy-Info.plist"; sourceTree = "<absolute>"; };
 		AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.debug.xcconfig"; sourceTree = "<group>"; };
 		B15917D925527E5900DAB2E6 /* NewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewViewController.swift; sourceTree = "<group>"; };
 		B15917DB2552B7C700DAB2E6 /* 8370-loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "8370-loading.json"; sourceTree = "<group>"; };
@@ -57,8 +126,30 @@
 		B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateStockDetailsVC.swift; sourceTree = "<group>"; };
 		B7168B0A28CAE74600E8B0DC /* TextFieldTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldTableCell.swift; sourceTree = "<group>"; };
 		B7168B0C28CAE77900E8B0DC /* SelectImageTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectImageTableCell.swift; sourceTree = "<group>"; };
+		B72674152A0421FA0026FAA2 /* Stage10PlumImageVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage10PlumImageVC.swift; sourceTree = "<group>"; };
 		B72BE18728CDBE0500A54678 /* DropdownTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropdownTableCell.swift; sourceTree = "<group>"; };
 		B72BE18928CE3FBF00A54678 /* CommonClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonClass.swift; sourceTree = "<group>"; };
+		B72D553029673DF400CDE544 /* CheckOutStage22VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckOutStage22VC.swift; sourceTree = "<group>"; };
+		B7313A0529632E1100BE9C93 /* Stage22DashBoardVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage22DashBoardVC.swift; sourceTree = "<group>"; };
+		B7313A0829632EA400BE9C93 /* Stage22TableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage22TableCell.swift; sourceTree = "<group>"; };
+		B7313A0A29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterInvoiceGeneratorVC.swift; sourceTree = "<group>"; };
+		B7371ECC2B2377E800E8675A /* Stage19UploadVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage19UploadVC.swift; sourceTree = "<group>"; };
+		B73B44F12AF2BE0500A48412 /* EmployelistVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmployelistVC.swift; sourceTree = "<group>"; };
+		B73B44F32AF2C3D000A48412 /* EmployeetableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmployeetableCell.swift; sourceTree = "<group>"; };
+		B73B44F52AF2CA2A00A48412 /* EmployeeDetailsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmployeeDetailsVC.swift; sourceTree = "<group>"; };
+		B74B4EF529FADAF20086FAC6 /* ShowDashBoardVC2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowDashBoardVC2.swift; sourceTree = "<group>"; };
+		B74B4EF729FADC940086FAC6 /* DashboardHeaderCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHeaderCell.swift; sourceTree = "<group>"; };
+		B750F6932CA3263F00A81646 /* PrimerDetailsUpdateVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimerDetailsUpdateVC.swift; sourceTree = "<group>"; };
+		B750F6952CA329C800A81646 /* PrimerTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimerTableCell.swift; sourceTree = "<group>"; };
+		B76FAB67295E8F0000319047 /* SelectLoginTypeVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectLoginTypeVC.swift; sourceTree = "<group>"; };
+		B78B8B602B4A7A82007BCD97 /* SelectStage1Option.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectStage1Option.swift; sourceTree = "<group>"; };
+		B78B8B622B4A7E33007BCD97 /* ConsumableInsertVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsumableInsertVC.swift; sourceTree = "<group>"; };
+		B7A000632E14440200C84F2A /* UpdateStage8VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateStage8VC.swift; sourceTree = "<group>"; };
+		B7C92FE02AF2DC0E00DF61A6 /* EmpDocumentUploadVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmpDocumentUploadVC.swift; sourceTree = "<group>"; };
+		B7C92FE22AF40B8500DF61A6 /* ImageCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCollectionCell.swift; sourceTree = "<group>"; };
+		B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreDashBoardVC.swift; sourceTree = "<group>"; };
+		B7E981742B6E5127004A68D4 /* StoreTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTableCell.swift; sourceTree = "<group>"; };
+		B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitStoreInfoVC.swift; sourceTree = "<group>"; };
 		EA73186D6D499F39B34F0248 /* Pods_SOP.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SOP.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -68,6 +159,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				D686C82F1BF94CCDCB369643 /* Pods_SOP.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		82D730372D2143A3000A17A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82D730382D2143A3000A17A8 /* Pods_SOP.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,6 +208,7 @@
 				40C1C4C02166715C000E7B76 /* Products */,
 				1BEFDBE33A529EE601649D07 /* Pods */,
 				346054B2D8FE49621CBFCABF /* Frameworks */,
+				82D730432D2143A3000A17A8 /* SOP copy-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -116,6 +216,7 @@
 			isa = PBXGroup;
 			children = (
 				40C1C4BF2166715C000E7B76 /* SOP MANUFACTURING.app */,
+				82D730422D2143A3000A17A8 /* SOP copy.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -150,14 +251,26 @@
 			isa = PBXGroup;
 			children = (
 				4043B82F2168891A000FE348 /* BaseViewController.swift */,
+				B7E981712B6E4598004A68D4 /* Store Dashboard */,
+				B73B44F02AF2BDD700A48412 /* EMPLOYEE */,
+				B76FAB67295E8F0000319047 /* SelectLoginTypeVC.swift */,
+				B78B8B602B4A7A82007BCD97 /* SelectStage1Option.swift */,
+				B78B8B622B4A7E33007BCD97 /* ConsumableInsertVC.swift */,
 				40C1C4C42166715C000E7B76 /* LoginViewController.swift */,
 				B7063C8B28C906DC008B5BAE /* AddStockVC.swift */,
+				B750F6922CA3261A00A81646 /* Stage 1 */,
+				B72674152A0421FA0026FAA2 /* Stage10PlumImageVC.swift */,
 				B7168B0828CAE70F00E8B0DC /* UpdateStockDetailsVC.swift */,
 				4083366E2169264D00961076 /* HomeViewController.swift */,
+				B7A000632E14440200C84F2A /* UpdateStage8VC.swift */,
+				B74B4EF529FADAF20086FAC6 /* ShowDashBoardVC2.swift */,
+				B7371ECC2B2377E800E8675A /* Stage19UploadVC.swift */,
+				B74B4EF729FADC940086FAC6 /* DashboardHeaderCell.swift */,
 				B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */,
 				40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */,
 				4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */,
 				B15917D925527E5900DAB2E6 /* NewViewController.swift */,
+				B7313A0729632E7600BE9C93 /* STAGE 22 */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -195,6 +308,48 @@
 			path = AppUtitlity;
 			sourceTree = "<group>";
 		};
+		B7313A0729632E7600BE9C93 /* STAGE 22 */ = {
+			isa = PBXGroup;
+			children = (
+				B7313A0529632E1100BE9C93 /* Stage22DashBoardVC.swift */,
+				B72D553029673DF400CDE544 /* CheckOutStage22VC.swift */,
+				B7313A0829632EA400BE9C93 /* Stage22TableCell.swift */,
+				B7313A0A29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift */,
+			);
+			path = "STAGE 22";
+			sourceTree = "<group>";
+		};
+		B73B44F02AF2BDD700A48412 /* EMPLOYEE */ = {
+			isa = PBXGroup;
+			children = (
+				B73B44F12AF2BE0500A48412 /* EmployelistVC.swift */,
+				B73B44F32AF2C3D000A48412 /* EmployeetableCell.swift */,
+				B73B44F52AF2CA2A00A48412 /* EmployeeDetailsVC.swift */,
+				B7C92FE22AF40B8500DF61A6 /* ImageCollectionCell.swift */,
+				B7C92FE02AF2DC0E00DF61A6 /* EmpDocumentUploadVC.swift */,
+			);
+			path = EMPLOYEE;
+			sourceTree = "<group>";
+		};
+		B750F6922CA3261A00A81646 /* Stage 1 */ = {
+			isa = PBXGroup;
+			children = (
+				B750F6932CA3263F00A81646 /* PrimerDetailsUpdateVC.swift */,
+				B750F6952CA329C800A81646 /* PrimerTableCell.swift */,
+			);
+			path = "Stage 1";
+			sourceTree = "<group>";
+		};
+		B7E981712B6E4598004A68D4 /* Store Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */,
+				B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */,
+				B7E981742B6E5127004A68D4 /* StoreTableCell.swift */,
+			);
+			path = "Store Dashboard";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -215,6 +370,25 @@
 			name = SOP;
 			productName = SOP;
 			productReference = 40C1C4BF2166715C000E7B76 /* SOP MANUFACTURING.app */;
+			productType = "com.apple.product-type.application";
+		};
+		82D7300D2D2143A3000A17A8 /* SOP copy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82D7303F2D2143A3000A17A8 /* Build configuration list for PBXNativeTarget "SOP copy" */;
+			buildPhases = (
+				82D7300E2D2143A3000A17A8 /* [CP] Check Pods Manifest.lock */,
+				82D7300F2D2143A3000A17A8 /* Sources */,
+				82D730372D2143A3000A17A8 /* Frameworks */,
+				82D730392D2143A3000A17A8 /* Resources */,
+				82D7303E2D2143A3000A17A8 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SOP copy";
+			productName = SOP;
+			productReference = 82D730422D2143A3000A17A8 /* SOP copy.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -247,6 +421,7 @@
 			projectRoot = "";
 			targets = (
 				40C1C4BE2166715C000E7B76 /* SOP */,
+				82D7300D2D2143A3000A17A8 /* SOP copy */,
 			);
 		};
 /* End PBXProject section */
@@ -263,9 +438,59 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		82D730392D2143A3000A17A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82D7303A2D2143A3000A17A8 /* LaunchScreen.storyboard in Resources */,
+				82D7303B2D2143A3000A17A8 /* Assets.xcassets in Resources */,
+				82D7303C2D2143A3000A17A8 /* 8370-loading.json in Resources */,
+				82D7303D2D2143A3000A17A8 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		82D7300E2D2143A3000A17A8 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SOP-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		82D7303E2D2143A3000A17A8 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		9772133E39969B09631CB164 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -274,9 +499,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -308,24 +537,93 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B7E981772B6E713C004A68D4 /* SubmitStoreInfoVC.swift in Sources */,
 				4043B8302168891A000FE348 /* BaseViewController.swift in Sources */,
+				B7C92FE32AF40B8500DF61A6 /* ImageCollectionCell.swift in Sources */,
+				B750F6942CA3263F00A81646 /* PrimerDetailsUpdateVC.swift in Sources */,
 				40C1C4C52166715C000E7B76 /* LoginViewController.swift in Sources */,
+				B72674162A0421FA0026FAA2 /* Stage10PlumImageVC.swift in Sources */,
 				B7168B0D28CAE77900E8B0DC /* SelectImageTableCell.swift in Sources */,
 				B7168B0B28CAE74600E8B0DC /* TextFieldTableCell.swift in Sources */,
 				40FFF14A22C13E4900E39584 /* RadiatorVolumeViewController.swift in Sources */,
 				4043B82C2168773E000FE348 /* UrlPaths.swift in Sources */,
 				40C1C4C32166715C000E7B76 /* AppDelegate.swift in Sources */,
 				B72BE18828CDBE0500A54678 /* DropdownTableCell.swift in Sources */,
+				B72D553129673DF400CDE544 /* CheckOutStage22VC.swift in Sources */,
 				B7168B0928CAE70F00E8B0DC /* UpdateStockDetailsVC.swift in Sources */,
+				B7E981752B6E5127004A68D4 /* StoreTableCell.swift in Sources */,
+				B7371ECD2B2377E800E8675A /* Stage19UploadVC.swift in Sources */,
 				B70612A12908484B00EA695F /* UploadInspectionReportVC.swift in Sources */,
 				4043B82E21687816000FE348 /* NetworkHandler.swift in Sources */,
 				4D0801202414D12D001A7AF5 /* QualityCheckViewController.swift in Sources */,
+				B74B4EF629FADAF20086FAC6 /* ShowDashBoardVC2.swift in Sources */,
+				B73B44F22AF2BE0500A48412 /* EmployelistVC.swift in Sources */,
+				B78B8B612B4A7A82007BCD97 /* SelectStage1Option.swift in Sources */,
+				B74B4EF829FADC940086FAC6 /* DashboardHeaderCell.swift in Sources */,
+				B7A000652E14440200C84F2A /* UpdateStage8VC.swift in Sources */,
+				B7C92FE12AF2DC0E00DF61A6 /* EmpDocumentUploadVC.swift in Sources */,
 				B7063C8C28C906DC008B5BAE /* AddStockVC.swift in Sources */,
+				B750F6962CA329C800A81646 /* PrimerTableCell.swift in Sources */,
+				B73B44F42AF2C3D000A48412 /* EmployeetableCell.swift in Sources */,
+				B76FAB68295E8F0000319047 /* SelectLoginTypeVC.swift in Sources */,
 				B15917DA25527E5900DAB2E6 /* NewViewController.swift in Sources */,
 				B72BE18A28CE3FC000A54678 /* CommonClass.swift in Sources */,
+				B7313A0629632E1100BE9C93 /* Stage22DashBoardVC.swift in Sources */,
 				B711C15B28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift in Sources */,
+				B78B8B632B4A7E33007BCD97 /* ConsumableInsertVC.swift in Sources */,
+				B7313A0929632EA400BE9C93 /* Stage22TableCell.swift in Sources */,
+				B7313A0B29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift in Sources */,
 				4083366F2169264D00961076 /* HomeViewController.swift in Sources */,
 				4083367221692EC800961076 /* ScanHistoryTableViewCell.swift in Sources */,
+				B7E981732B6E45E6004A68D4 /* StoreDashBoardVC.swift in Sources */,
+				B73B44F62AF2CA2A00A48412 /* EmployeeDetailsVC.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		82D7300F2D2143A3000A17A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82D730102D2143A3000A17A8 /* SubmitStoreInfoVC.swift in Sources */,
+				82D730112D2143A3000A17A8 /* BaseViewController.swift in Sources */,
+				82D730122D2143A3000A17A8 /* ImageCollectionCell.swift in Sources */,
+				82D730132D2143A3000A17A8 /* PrimerDetailsUpdateVC.swift in Sources */,
+				82D730142D2143A3000A17A8 /* LoginViewController.swift in Sources */,
+				82D730152D2143A3000A17A8 /* Stage10PlumImageVC.swift in Sources */,
+				82D730162D2143A3000A17A8 /* SelectImageTableCell.swift in Sources */,
+				82D730172D2143A3000A17A8 /* TextFieldTableCell.swift in Sources */,
+				82D730182D2143A3000A17A8 /* RadiatorVolumeViewController.swift in Sources */,
+				82D730192D2143A3000A17A8 /* UrlPaths.swift in Sources */,
+				82D7301A2D2143A3000A17A8 /* AppDelegate.swift in Sources */,
+				82D7301B2D2143A3000A17A8 /* DropdownTableCell.swift in Sources */,
+				82D7301C2D2143A3000A17A8 /* CheckOutStage22VC.swift in Sources */,
+				82D7301D2D2143A3000A17A8 /* UpdateStockDetailsVC.swift in Sources */,
+				82D7301E2D2143A3000A17A8 /* StoreTableCell.swift in Sources */,
+				82D7301F2D2143A3000A17A8 /* Stage19UploadVC.swift in Sources */,
+				82D730202D2143A3000A17A8 /* UploadInspectionReportVC.swift in Sources */,
+				82D730212D2143A3000A17A8 /* NetworkHandler.swift in Sources */,
+				82D730222D2143A3000A17A8 /* QualityCheckViewController.swift in Sources */,
+				82D730232D2143A3000A17A8 /* ShowDashBoardVC2.swift in Sources */,
+				82D730242D2143A3000A17A8 /* EmployelistVC.swift in Sources */,
+				82D730252D2143A3000A17A8 /* SelectStage1Option.swift in Sources */,
+				82D730262D2143A3000A17A8 /* DashboardHeaderCell.swift in Sources */,
+				B7A000642E14440200C84F2A /* UpdateStage8VC.swift in Sources */,
+				82D730272D2143A3000A17A8 /* EmpDocumentUploadVC.swift in Sources */,
+				82D730282D2143A3000A17A8 /* AddStockVC.swift in Sources */,
+				82D730292D2143A3000A17A8 /* PrimerTableCell.swift in Sources */,
+				82D7302A2D2143A3000A17A8 /* EmployeetableCell.swift in Sources */,
+				82D7302B2D2143A3000A17A8 /* SelectLoginTypeVC.swift in Sources */,
+				82D7302C2D2143A3000A17A8 /* NewViewController.swift in Sources */,
+				82D7302D2D2143A3000A17A8 /* CommonClass.swift in Sources */,
+				82D7302E2D2143A3000A17A8 /* Stage22DashBoardVC.swift in Sources */,
+				82D7302F2D2143A3000A17A8 /* IBdesigable+UIView+Extenstion.swift in Sources */,
+				82D730302D2143A3000A17A8 /* ConsumableInsertVC.swift in Sources */,
+				82D730312D2143A3000A17A8 /* Stage22TableCell.swift in Sources */,
+				82D730322D2143A3000A17A8 /* EnterInvoiceGeneratorVC.swift in Sources */,
+				82D730332D2143A3000A17A8 /* HomeViewController.swift in Sources */,
+				82D730342D2143A3000A17A8 /* ScanHistoryTableViewCell.swift in Sources */,
+				82D730352D2143A3000A17A8 /* StoreDashBoardVC.swift in Sources */,
+				82D730362D2143A3000A17A8 /* EmployeeDetailsVC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -474,20 +772,23 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = 82C286PF6Y;
 				INFOPLIST_FILE = SOP/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.34;
+				MARKETING_VERSION = 2.36;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sparkle.manufacturing.sop.stock;
 				PRODUCT_NAME = "SOP MANUFACTURING";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -498,20 +799,77 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = 82C286PF6Y;
 				INFOPLIST_FILE = SOP/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.34;
+				MARKETING_VERSION = 2.36;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sparkle.manufacturing.sop.stock;
 				PRODUCT_NAME = "SOP MANUFACTURING";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		82D730402D2143A3000A17A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				DEVELOPMENT_TEAM = 82C286PF6Y;
+				INFOPLIST_FILE = "SOP copy-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.36;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sparkle.manufacturing.sop.stock;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		82D730412D2143A3000A17A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 623C9554DA3F88E850A794E2 /* Pods-SOP.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				DEVELOPMENT_TEAM = 82C286PF6Y;
+				INFOPLIST_FILE = "SOP copy-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.36;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sparkle.manufacturing.sop.stock;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -532,6 +890,15 @@
 			buildConfigurations = (
 				40C1C4D22166715E000E7B76 /* Debug */,
 				40C1C4D32166715E000E7B76 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		82D7303F2D2143A3000A17A8 /* Build configuration list for PBXNativeTarget "SOP copy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82D730402D2143A3000A17A8 /* Debug */,
+				82D730412D2143A3000A17A8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

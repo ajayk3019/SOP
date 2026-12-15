@@ -59,7 +59,8 @@ class QualityCheckViewController: BaseViewController {
                  "diagonal_deflection": self.diagonalDeflectionSwitch.isOn ? 1 : 0,
                  "as_per_drawing": self.asPerDrawingSwitch.isOn ? 1 : 0,
                  "all_diamension_check": self.dimensionCheckSwitch.isOn ? 1 : 0,
-                 "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
+                 "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "",
+                 "batch_plant": plant_type
         ]
     }
     

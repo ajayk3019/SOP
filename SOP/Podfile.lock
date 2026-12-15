@@ -5,6 +5,9 @@ PODS:
   - DropDown (2.3.13)
   - IQKeyboardManagerSwift (6.4.0)
   - lottie-ios (3.1.9)
+  - SDWebImage (5.17.0):
+    - SDWebImage/Core (= 5.17.0)
+  - SDWebImage/Core (5.17.0)
   - SwiftKeychainWrapper (4.0.1)
   - SwiftMoment (0.7)
 
@@ -15,6 +18,7 @@ DEPENDENCIES:
   - DropDown
   - IQKeyboardManagerSwift
   - lottie-ios
+  - SDWebImage
   - SwiftKeychainWrapper
   - SwiftMoment
 
@@ -26,6 +30,7 @@ SPEC REPOS:
     - DropDown
     - IQKeyboardManagerSwift
     - lottie-ios
+    - SDWebImage
     - SwiftKeychainWrapper
     - SwiftMoment
 
@@ -36,9 +41,10 @@ SPEC CHECKSUMS:
   DropDown: 8a2116376c1981888557f72ec2ffc9a5e0e456ec
   IQKeyboardManagerSwift: ed9b04ee0e3067ffba543283462d619f944b05e5
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
+  SDWebImage: 750adf017a315a280c60fde706ab1e552a3ae4e9
   SwiftKeychainWrapper: 807ba1d63c33a7d0613288512399cd1eda1e470c
   SwiftMoment: dc6dd27012e267819104cbb03f74ff9192dd0b42
 
-PODFILE CHECKSUM: a59c31ac2aa98c3bfc02ab37970c8b3b451763bb
+PODFILE CHECKSUM: 3e2e10154a6974aac521c277f144d98d93667031
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.12.1

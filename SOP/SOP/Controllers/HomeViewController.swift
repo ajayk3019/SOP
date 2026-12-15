@@ -46,6 +46,17 @@ var isWeightAirAndWaterStage: Bool {
 }
 
 
+var isStage3_4_5_6_7_8: Bool {
+    let stage = UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
+    return ["3","4","5","6","7","8"].contains(stage.lowercased())
+}
+
+
+var isStage_8: Bool {
+    let stage = UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
+    return ["8"].contains(stage.lowercased())
+}
+
 
 var isStage1: Bool {
     return "stage 1" == (UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "").lowercased()
@@ -81,9 +92,44 @@ var isStage12: Bool {
     return ["12"].contains(stage.lowercased())
 }
 
+var isStage19: Bool {
+    let stage = (UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "").lowercased()
+    return ["19"].contains(stage.lowercased())
+}
+
+var isStage11: Bool {
+    let stage = (UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "").lowercased()
+    return ["11"].contains(stage.lowercased())
+}
+
+var isStage13: Bool {
+    let stage = (UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "").lowercased()
+    return ["13"].contains(stage.lowercased())
+}
+
+var isStage10: Bool {
+    let stage = (UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "").lowercased()
+    return ["10"].contains(stage.lowercased())
+}
 
 
-class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate {
+var isStage14: Bool {
+    let stage = (UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "").lowercased()
+    return ["14"].contains(stage.lowercased())
+}
+
+var plant_type: String {
+    let value = (UserDefaults.standard.string(forKey: "selectedPlant"))
+    return value ?? ""
+}
+
+
+class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate, ApICallOnHomePage {
+ 
+    func callapi() {
+         self.loadScanHistory()
+    }
+    
     
     @IBOutlet var barcodeTextField: UITextField!
     @IBOutlet var scanTableView: UITableView!
@@ -92,6 +138,8 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
     @IBOutlet var totalCount: UILabel!
     @IBOutlet var rmtrLbl: UILabel!
     
+    @IBOutlet weak var scheduleBtn: UIButton!
+    @IBOutlet weak var selectPlant: UIButton!
     @IBOutlet var totalMeters: UILabel!
     @IBOutlet weak var logutBtn: UIBarButtonItem!
     @IBOutlet weak var addRadiatorButton: UIBarButtonItem!
@@ -119,19 +167,37 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
     var totalRunningMeter = Double()
     var currentLotNo = Int()
     var currentRMtr = ""
+    var minimumvalue = 0.0
+    var maximunvalue = 0.0
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        print("Select plant ==", UserDefaults.standard.string(forKey: "selectedPlant") as Any)
+        selectPlant.setTitle((plant_type.isEmpty ? "Select Plant" : plant_type).capitalized, for: .normal)
         self.setupLocationManager()
         self.scanTableView.delegate = self
         self.scanTableView.dataSource = self
         print("datetime:-\(self.GetCurrentdate()):\(self.GetCurrenttime())")
-                
+        getMinMaxValue()
+        
+        print("IS STAGE 19- \(isStage19)")
+        print("IS STAGE 11- \(isStage11)")
+        print("IS STAGE 21- \(isPriority6)")
+        
+        
+        if isStage12 || checkTimePriority || checkYESNOPriority || isStage14 {
+            scheduleBtn.isHidden = false
+        } else {
+            scheduleBtn.isHidden = true
+        }
+
         if isStage12 || checkYESNOPriority || checkTimePriority  {
 //            if isStage12 {
                 rmtrLbl.isHidden = false
-                viewheightContraint.constant = 55
+               // viewheightContraint.constant = 55
+            viewheightContraint.constant = 80
 //            }
 //            else {
 //                rmtrLbl.isHidden = true
@@ -145,7 +211,8 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
             navigationItem.leftBarButtonItem = addRadiatorButton
         } else {
             rmtrLbl.isHidden = true
-            viewheightContraint.constant = 40
+            //viewheightContraint.constant = 40
+            viewheightContraint.constant = 65
             let addRadiatorButton = UIBarButtonItem(barButtonSystemItem: .add,
                                                     target: self,
                                                     action: #selector(self.addRadiatorButtonDidPressed))
@@ -187,6 +254,35 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
     }
     
     
+    @IBAction func scheduleBtnAction(_ sender: Any) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "ShowDashBoardVC2") as! ShowDashBoardVC2
+        vc.scanHistory = self.scanHistory
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    
+    @IBAction func selectPlantType(_ sender: Any) {
+        showalertForAskingPlant()
+    }
+    
+    
+    
+    func showalertForAskingPlant(){
+        showAlertForSelectPlant(from: self,
+        oldplantSelect: {
+            UserDefaults.standard.setValue("oldplant", forKey: "selectedPlant")
+            self.selectPlant.setTitle("oldplant".capitalized, for: .normal)
+            self.getMinMaxValue()
+            self.loadScanHistory()
+            
+        },
+        newPlantSelect: {
+            UserDefaults.standard.setValue("newplant", forKey: "selectedPlant")
+            self.selectPlant.setTitle("newplant".capitalized, for: .normal)
+            self.getMinMaxValue()
+            self.loadScanHistory()
+       })
+    }
     
     
     override func viewWillAppear(_ animated: Bool) {
@@ -212,6 +308,9 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
     @IBAction func logoutButtonDidPressed(_ sender: UIBarButtonItem) {
         UserDefaults.standard.removeObject(forKey: "stageName")
         UserDefaults.standard.removeObject(forKey: "kUserId")
+        UserDefaults.standard.removeObject(forKey: "kUserStage")
+        UserDefaults.standard.removeObject(forKey: "selectedPlant")
+        UserDefaults.standard.synchronize()
         self.performSegue(withIdentifier: "HomeToLogin", sender: nil)
     }
     
@@ -227,7 +326,6 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
     
     
     //MARK:- Table-View Delegate and DataSource
-    
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if isStage1 {
             return tableView.dequeueReusableCell(withIdentifier: "stage1HeaderCell")!
@@ -273,12 +371,17 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
             cell.jobNumber.text = jobItem?["serial_no"] as? String ?? ""
             cell.date.text = String((currentItem["created"] as? String)?.prefix(10) ?? "")
             cell.timeIn.text = currentItem["time_in"] as? String ?? ""
-            if isStage12 || checkYESNOPriority || checkTimePriority  {
+            if isStage12    {
                 cell.timeOut.text = jobItem?["lot_no"] as? String ?? ""
-            } else {
+            } else if checkYESNOPriority {
+                cell.timeOut.text = jobItem?["lot_no_16"] as? String ?? ""
+            }
+            else if checkTimePriority {
+               cell.timeOut.text = jobItem?["lot_no_17"] as? String ?? ""
+           }
+            else {
                 cell.timeOut.text = currentItem["time_out"] as? String ?? ""
             }
-            
             cell.RMeter.text = isWeightStage ? "\(jobItem!["weight"]!)" : "\(currentItem["running_meter"]!)"
         }
         return cell
@@ -288,6 +391,90 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
         tableView.deselectRow(at: indexPath, animated: true)
     }
     
+    
+    
+    
+    func getRadiratorCountAPI(code: String) {
+        self.loaderView.isHidden = false
+        var request = URLRequest(url: URL(string: baseURl + "JobItems/raditorCount.json")!,timeoutInterval: Double.infinity)
+        request.httpMethod = "GET"
+        let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            DispatchQueue.main.async {
+                self.loaderView.isHidden = true
+            }
+            guard let data = data else {
+                print(String(describing: error))
+                return
+            }
+            do {
+                let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+                print(json)
+                if let error = json?["error"] as? Bool, error == false  {
+                    DispatchQueue.main.async {
+                        print(json?["raditorcount"] as? String as Any)
+                        if let valueRadiator = json?["raditorcount"] as? String, valueRadiator == "14" {
+                            print(valueRadiator)
+                            let vc = self.storyboard?.instantiateViewController(withIdentifier: "Stage10PlumImageVC") as! Stage10PlumImageVC
+                            vc.code = code
+                            vc.delegate = self
+                            vc.longitude = self.longitude
+                            vc.latitutude = self.latitutude
+                            self.navigationController?.pushViewController(vc, animated: false)
+                        } else {
+                            //self.showWeightAlert(code: code)
+                            self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner:  "", Weightoffin: "", Weightofpipe:  "")
+                        }
+                    }
+                }
+            } catch {
+                print("error")
+            }
+        }
+        task.resume()
+    }
+    
+    func getRadiratorCountAPIForStage21(code: String, askweight: Bool = false) {
+        self.loaderView.isHidden = false
+        var request = URLRequest(url: URL(string: baseURl + "JobItems/raditorCountTwentyOne.json")!,timeoutInterval: Double.infinity)
+        request.httpMethod = "GET"
+        let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            DispatchQueue.main.async {
+                self.loaderView.isHidden = true
+            }
+            guard let data = data else {
+                print(String(describing: error))
+                return
+            }
+            do {
+                let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+                print(json)
+                if let error = json?["error"] as? Bool, error == false  {
+                    DispatchQueue.main.async {
+                        print(json?["raditorcount"] as? String as Any)
+                        if let valueRadiator = json?["raditorcount"] as? String, valueRadiator == "14" || askweight {
+                            print(valueRadiator)
+                            let vc = self.storyboard?.instantiateViewController(withIdentifier: "Stage10PlumImageVC") as! Stage10PlumImageVC
+                            vc.code = code
+                            vc.delegate = self
+                            vc.longitude = self.longitude
+                            vc.latitutude = self.latitutude
+                            vc.needWeight = askweight
+                            vc.neediMage = (valueRadiator == "14")
+                            self.navigationController?.pushViewController(vc, animated: false)
+                        } else {
+                            self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner:  "", Weightoffin: "", Weightofpipe:  "")
+                        }
+                    }
+                }
+            } catch {
+                print("error")
+            }
+        }
+        task.resume()
+    }
+    
+    
+
     
     
     //MARK:- API Calls
@@ -322,7 +509,7 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
                     }
                 }
             }else {
-                NetwokHandler.get(url: .scanHistory(id)) { (response, error) in
+                NetwokHandler.get(url: .scanHistory(id, plant_type)) { (response, error) in
                     self.loaderView.isHidden = true
                     if error != nil {
                         self.show(alertWithTitle: "Server Alert",
@@ -363,7 +550,8 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
         return alreadyScaned
     }
     
-    func uploadScan(code:String, withWeight weight:String = "", isStage14: Bool, WeightofStiffner:String, Weightoffin:String, Weightofpipe:String) {
+    
+    func uploadScan(code: String, withWeight weight:String = "", isStage14: Bool, WeightofStiffner: String, Weightoffin: String, Weightofpipe: String) {
         self.loaderView.isHidden = false
         var param:[String:Any] = [
             "serial_no" : code,
@@ -373,13 +561,61 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
             "weightofStiffner": WeightofStiffner,
             "Weightoffin": Weightoffin,
             "Weightofpipe": Weightofpipe,
-            "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
+            "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "",
+            "batch_plant": plant_type
         ]
         
         if weight != "" {
             param[isAlreadyScanned(code: code) ? "weight_out" : "weight_in"] = weight
         }
-        
+        print("params>>>>",param)
+        NetwokHandler.post(url: .uploadBarcode, object: param) { (response, error) in
+            self.loaderView.isHidden = true
+            if error != nil {
+                self.show(alertWithTitle: "Server Alert",
+                          message: error ?? "")
+            }else {
+                // SafeCasting Response
+                if let dataResponse = response {
+                    print(dataResponse)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
+                           //call any function
+                        self.loadScanHistory()
+                    }
+                    if let apiError = dataResponse["error"] as? Bool,
+                        !apiError {
+                        //                        self.loadScanHistory()
+                    }else {
+                        //                   if error == true
+                        self.show(alertWithTitle: "Server Alert",
+                                  message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
+                    }
+                    
+                }
+            }
+        }
+    }
+    
+    
+    func uploadScanfor19Stage(code:String, firstreading: String = "", secondReading: String = "", thirdreading: String = "", forthreading: String = "") {
+        self.loaderView.isHidden = false
+        var param:[String:Any] = [
+            "serial_no" : code,
+            "user_id"   : UserDefaults.standard.object(forKey: "kUserId") ?? "",
+            "latitude"  : self.latitutude,
+            "longitude" : self.longitude,
+            "weightofStiffner": "",
+            "Weightoffin": "",
+            "Weightofpipe": "",
+            "oil_capacity" : "",
+            "oil_used_for_flushing" : "",
+            "first_reading" : firstreading,
+            "second_reading" : secondReading,
+            "third_reading" : thirdreading,
+            "fourth_reading" : forthreading,
+            "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "",
+            "batch_plant": plant_type
+        ]
         print("params>>>>",param)
         
         NetwokHandler.post(url: .uploadBarcode, object: param) { (response, error) in
@@ -405,7 +641,6 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
             }
         }
     }
-    
     
 
     
@@ -445,6 +680,9 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
                 }
                 self.totalMeters.text = "R.Mtr - \(self.totalRunningMeter)"
             }
+        } else {
+            self.totalMeters.text = "R.Mtr - 0"
+            self.totalRunningMeter = 0
         }
         
         //Stage 12
@@ -458,6 +696,10 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
                         self.rmtrLbl.text = "R.Mtr in current lot(\(currentLotNo)): " + "\(runingRmtr)"
                         self.currentRMtr = runingRmtr
                  }
+            } else {
+                currentLotNo = 0
+                self.rmtrLbl.text = "-"
+                self.currentRMtr = "0"
             }
         }
         
@@ -472,6 +714,10 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
                         self.rmtrLbl.text = "R.Mtr in current lot(\(currentLotNo)): " + "\(runingRmtr)"
                         self.currentRMtr = runingRmtr
                  }
+            }else {
+                currentLotNo = 0
+                self.rmtrLbl.text = "-"
+                self.currentRMtr = "0"
             }
         }
         
@@ -486,7 +732,15 @@ class HomeViewController: BaseViewController, UITableViewDelegate, UITableViewDa
                         self.rmtrLbl.text = "R.Mtr in current lot(\(currentLotNo)): " + "\(runingRmtr)"
                         self.currentRMtr = runingRmtr
                  }
+            }else {
+                currentLotNo = 0
+                self.rmtrLbl.text = "-"
+                self.currentRMtr = "0"
             }
+        }
+        
+        if plant_type == "" {
+            showalertForAskingPlant()
         }
         
     }
@@ -520,16 +774,34 @@ extension HomeViewController: BarcodeScannerCodeDelegate {
                         }
                     }
                 }
-                
                 if isPriority6 {
                     if alreadyScaned {
                         self.normalScanWithoutWeight(code: code)
-                    }else {
+                    } else {
                         self.navigationController?.popViewController(animated: true)
                         self.barcodeTextField.text = code
-                        self.performSegue(withIdentifier: "qualityCheck", sender: nil)
+                        self.getRadiratorCountAPIForStage21(code: code, askweight: true)
+//                        self.needToCheckNeedWeightIn(code: code, alreadyScaned: false)
+                        // As discuss with Archit and Pradeep, removing needToCheckNeedWeightIn function, now asking weight in every condition and Image for 15 radiator only
+                        
+                          
+//                        self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner: "", Weightoffin: "", Weightofpipe: "")
+//                        self.navigationController?.popViewController(animated: true)
+//                        self.barcodeTextField.text = code
+//                        self.performSegue(withIdentifier: "qualityCheck", sender: nil)
                     }
-                }else if isBucketStage {
+                } else if isStage19 && alreadyScaned {
+                    self.navigationController?.popViewController(animated: true)
+                    print("Yes asking for pop up")
+                   // self.showstage19alerts(code: code)
+                    self.checkStatusOfPlumImg(codestr: code)
+                } else if isStage19 && !alreadyScaned {
+                    self.navigationController?.popViewController(animated: true)
+                    print("Yes asking for pop up")
+                  
+                     self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner:  "", Weightoffin: "", Weightofpipe:  "")
+                }
+                else if isBucketStage {
                     self.bucketAlert(code: code)
                 }
                 else if checkYESNOPriority { // After scan // STAGE 16
@@ -537,17 +809,46 @@ extension HomeViewController: BarcodeScannerCodeDelegate {
                     self.checkstage16priority(code: code)
                 }
                 else if isStage12 {
-                    self.checkStage12Priority(code: code)
+                    self.checkStage12Priority(code: code)    //STAGE 12
                 }
                 else if checkTimePriority { // After scan // STAGE 17
                     self.checkpriority(code: code)
                 } else if SecondStagePriority {
                     self.SecondStageCoil(code: code)
-                }else if isstageg9 {
-                    if alreadyScaned {
-                        self.normalScanWithoutWeight(code: code)
+                } 
+//                else if isstageg9 {
+////                    if alreadyScaned {
+////                        self.normalScanWithoutWeight(code: code)
+////                    } else {
+////                        self.showstage9alerts(code: code)
+////                    }
+//                }
+                else if isStage10 || isStage11 || isStage13 || isstageg9 || isStage3_4_5_6_7_8 {
+                    self.navigationController?.popViewController(animated: true)
+                    print("Yes this is stage 10 ||  11 , 13, 9")
+                    if isStage10 && alreadyScaned {
+                        self.getRadiratorCountAPI(code: code)
                     } else {
-                        self.showstage9alerts(code: code)
+        
+                        if isStage_8 && alreadyScaned {
+                            let vc = self.storyboard?.instantiateViewController(withIdentifier: "UpdateStage8VC") as! UpdateStage8VC
+                            vc.delegate = self
+                            vc.longitude = self.longitude
+                            vc.latitutude = self.latitutude
+                            vc.code = code
+                            self.navigationController?.pushViewController(vc, animated: false)
+                            return
+                        } else {
+                            
+                            self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner:  "", Weightoffin: "", Weightofpipe:  "")
+                        }
+                        
+//                    }
+//                    if alreadyScaned {
+//                        self.getRadiratorCountAPI(code: code)
+//                    } else {
+//                        self.showWeightAlert(code: code)
+//                        self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner:  "", Weightoffin: "", Weightofpipe:  "")
                     }
                 } else {
                     if isWeightStage {
@@ -563,8 +864,6 @@ extension HomeViewController: BarcodeScannerCodeDelegate {
             present(refreshAlert, animated: true, completion: nil)
     }
     
-    
-    
     func normalScanWithoutWeight(code: String) {
         self.navigationController?.popViewController(animated: false)
         if isPriority6 {
@@ -572,12 +871,12 @@ extension HomeViewController: BarcodeScannerCodeDelegate {
             vc.code = code
             vc.longitude = longitude
             vc.latitutude = latitutude
+            vc.delegate = self
             self.navigationController?.pushViewController(vc, animated: false)
         } else {
             self.barcodeTextField.text = code
             self.uploadScan(code: code, withWeight: "", isStage14: isWeightAirAndWaterStage, WeightofStiffner: "", Weightoffin: "", Weightofpipe: "")
         }
-        
     }
 }
 
@@ -609,43 +908,175 @@ extension HomeViewController {
 extension HomeViewController {
     
     func showstage9alerts(code:String) {
-        let alertController = UIAlertController(title: "Plese Enter Below Details", message: "", preferredStyle: UIAlertController.Style.alert)
-        alertController.addTextField { (textField : UITextField!) -> Void in
-            textField.placeholder = "Enter Weight of Stiffner"
-            textField.keyboardType = .decimalPad
-        }
-        let saveAction = UIAlertAction(title: "Save", style: UIAlertAction.Style.default, handler: { alert -> Void in
-            let weightofsnif = alertController.textFields![0] as UITextField
-            let weightoffin = alertController.textFields![1] as UITextField
-            let weightofpipeinclude = alertController.textFields![2] as UITextField
-            if weightofsnif.text?.isEmpty == true ||  weightoffin.text?.isEmpty == true || weightofpipeinclude.text?.isEmpty == true {
-                self.navigationController?.popViewController(animated: true)
-            } else {
+//        let alertController = UIAlertController(title: "Plese Enter Below Details", message: "", preferredStyle: UIAlertController.Style.alert)
+//        alertController.addTextField { (textField : UITextField!) -> Void in
+//            textField.placeholder = "Enter Weight of Stiffner"
+//            textField.keyboardType = .decimalPad
+//        }
+//        let saveAction = UIAlertAction(title: "Save", style: UIAlertAction.Style.default, handler: { alert -> Void in
+//            let weightofsnif = alertController.textFields![0] as UITextField
+//            let weightoffin = alertController.textFields![1] as UITextField
+//            let weightofpipeinclude = alertController.textFields![2] as UITextField
+//            if weightofsnif.text?.isEmpty == true ||  weightoffin.text?.isEmpty == true || weightofpipeinclude.text?.isEmpty == true {
+//                self.navigationController?.popViewController(animated: true)
+//            } else {
                 self.navigationController?.popViewController(animated: true)
                 self.barcodeTextField.text = code
-                self.uploadScan(code: code, withWeight: "", isStage14: isWeightAirAndWaterStage, WeightofStiffner: weightofsnif.text ?? "", Weightoffin: weightoffin.text ?? "", Weightofpipe: weightofpipeinclude.text ?? "")
-            }
+                self.uploadScan(code: code, withWeight: "", isStage14: isWeightAirAndWaterStage, WeightofStiffner:  "", Weightoffin: "", Weightofpipe:  "")
+//            }
             //
             
-        })
-        let cancelAction = UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: {
-            (action : UIAlertAction!) -> Void in
-            self.navigationController?.popViewController(animated: true)
-        })
-        alertController.addTextField { (textField : UITextField!) -> Void in
-            textField.placeholder = "Weight of 1 fin"
-            textField.keyboardType = .decimalPad
-        }
-        alertController.addTextField { (textField : UITextField!) -> Void in
-            textField.placeholder = "Weight of pipe (including accessories)"
-            textField.keyboardType = .decimalPad
-        }
-        
-        alertController.addAction(saveAction)
-        alertController.addAction(cancelAction)
-        
-        self.present(alertController, animated: true, completion: nil)
+//        })
+//        let cancelAction = UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: {
+//            (action : UIAlertAction!) -> Void in
+//            self.navigationController?.popViewController(animated: true)
+//        })
+//        alertController.addTextField { (textField : UITextField!) -> Void in
+//            textField.placeholder = "Weight of 1 fin"
+//            textField.keyboardType = .decimalPad
+//        }
+//        alertController.addTextField { (textField : UITextField!) -> Void in
+//            textField.placeholder = "Weight of pipe (including accessories)"
+//            textField.keyboardType = .decimalPad
+//        }
+//
+//        alertController.addAction(saveAction)
+//        alertController.addAction(cancelAction)
+//
+//        self.present(alertController, animated: true, completion: nil)
     }
+    
+    
+    
+    func generateParams(code: String) -> Dictionary {
+        return ["serial_no"    : code
+        ]
+    }
+    
+    
+    
+    func checkStatusOfPlumImg(codestr: String) {
+        self.loaderView.isHidden = false
+        NetwokHandler.post(url: .radiatorPlumImageStatus,
+                           object: generateParams(code: codestr)) { (response, error) in
+            self.loaderView.isHidden = true
+            if error != nil {
+                self.show(alertWithTitle: "Server Alert",
+                          message: error ?? "")
+            }else {
+                // SafeCating reponse
+                if let dataResponse = response {
+                    print(response!)
+                    if let apiError = dataResponse["error"] as? Bool,
+                       !apiError {
+                        if let data = dataResponse["status"] as? String {
+                            if data == "1" {
+                                let vc = self.storyboard?.instantiateViewController(withIdentifier: "Stage19UploadVC") as! Stage19UploadVC
+                                vc.delegate = self
+                                vc.longitude = self.longitude
+                                vc.latitutude = self.latitutude
+                                vc.code = codestr
+                                self.navigationController?.pushViewController(vc, animated: true)
+                            } else {
+                                self.showstage19alerts(code: codestr)
+                            }
+                        }
+                    }else {
+                        // if error == true
+                        self.show(alertWithTitle: "Server Alert",
+                                  message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
+                    }
+                }
+            }
+        }
+    }
+    
+    
+    
+    
+    func showstage19alerts(code:String) {
+        
+            let refreshAlert = UIAlertController(title: "Alert", message: "Is Oil Flushing Applicable?", preferredStyle: UIAlertController.Style.alert)
+            refreshAlert.addAction(UIAlertAction(title: "Yes", style: .default, handler: { (action: UIAlertAction!) in
+                print("show pop up")
+                self.presentPOPupForStage19(code: code)
+                
+            }))
+            refreshAlert.addAction(UIAlertAction(title: "No", style: .cancel, handler: { (_) in
+                self.uploadScanfor19Stage(code: code)
+            }))
+            present(refreshAlert, animated: true, completion: nil)
+        
+    
+        
+        
+//        let alertController = UIAlertController(title: "Plese Enter Below Details", message: "", preferredStyle: UIAlertController.Style.alert)
+//        alertController.addTextField { (textField : UITextField!) -> Void in
+//            textField.placeholder = "Enter Oil Capacity"
+//        }
+//        let saveAction = UIAlertAction(title: "Save", style: UIAlertAction.Style.default, handler: { alert -> Void in
+//            let oilcapacity = alertController.textFields![0] as UITextField
+//            let oilusedForFlushing = alertController.textFields![1] as UITextField
+//            if oilcapacity.text?.isEmpty == true ||  oilusedForFlushing.text?.isEmpty == true  {
+//                self.navigationController?.popViewController(animated: true)
+//            } else {
+//                self.navigationController?.popViewController(animated: true)
+//                self.barcodeTextField.text = code
+//                print(self.barcodeTextField.text)
+//                self.uploadScanfor19Stage(code: code, oilCapacity: oilcapacity.text ?? "", oilUserforFlush: oilusedForFlushing.text ?? "")
+//            }
+//        })
+//        let cancelAction = UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: {
+//            (action : UIAlertAction!) -> Void in
+//            self.navigationController?.popViewController(animated: true)
+//        })
+//        alertController.addTextField { (textField : UITextField!) -> Void in
+//            textField.placeholder = "Oil User for Flushing"
+//        }
+//        alertController.addAction(saveAction)
+//        alertController.addAction(cancelAction)
+//
+//        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    
+    func presentPOPupForStage19(code: String) {
+                let alertController = UIAlertController(title: "Plese Enter Below Details", message: "", preferredStyle: UIAlertController.Style.alert)
+                alertController.addTextField { (textField : UITextField!) -> Void in
+                    textField.placeholder = "Enter first reading"
+                }
+                let saveAction = UIAlertAction(title: "Save", style: UIAlertAction.Style.default, handler: { alert -> Void in
+                    let first_reading = alertController.textFields![0] as UITextField
+                    let second_reading = alertController.textFields![1] as UITextField
+                    let third_reading = alertController.textFields![2] as UITextField
+                    let fourth_reading = alertController.textFields![3] as UITextField
+                    if first_reading.text?.isEmpty == true || second_reading.text?.isEmpty == true || third_reading.text?.isEmpty == true || fourth_reading.text?.isEmpty == true {
+                        
+                    } else {
+                        self.barcodeTextField.text = code
+                        print(self.barcodeTextField.text)
+                        self.uploadScanfor19Stage(code: code, firstreading: first_reading.text ?? "", secondReading: second_reading.text ?? "", thirdreading: third_reading.text ?? "", forthreading: fourth_reading.text ?? "")
+                    }
+                })
+                let cancelAction = UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: {
+                    (action : UIAlertAction!) -> Void in
+                    self.navigationController?.popViewController(animated: true)
+                })
+                alertController.addTextField { (textField : UITextField!) -> Void in
+                    textField.placeholder = "Enter second reading"
+                }
+                alertController.addTextField { (textField : UITextField!) -> Void in
+                    textField.placeholder = "Enter third reading"
+                }
+                alertController.addTextField { (textField : UITextField!) -> Void in
+                    textField.placeholder = "Enter fourth reading"
+                }
+                alertController.addAction(saveAction)
+                alertController.addAction(cancelAction)
+        
+                self.present(alertController, animated: true, completion: nil)
+    }
+    
     
     
     func showWeightAlert(code:String) {
@@ -695,7 +1126,7 @@ extension HomeViewController {
                          animated: true,
                          completion: nil)
         }
-        else if alreadyScaned && isPacking{
+        else if alreadyScaned && isPacking {
             self.navigationController?.popViewController(animated: true)
             self.barcodeTextField.text = code
              self.uploadScan(code: code, withWeight: "", isStage14: isWeightAirAndWaterStage, WeightofStiffner: "", Weightoffin: "", Weightofpipe: "")
@@ -754,15 +1185,18 @@ extension HomeViewController {
         }
         else {
             
-            bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter DFT"
-            }
+//            bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter DFT"
+//            }
             
             var bucketAlert = UIAlertController()
             bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
             bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter DFT"
+                textField.placeholder = "Enter Minimum DFT"
+            }
+            bucketAlert.addTextField { (textField) in
+                textField.placeholder = "Enter Maximum DFT"
             }
             bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
                                                 handler: { [weak bucketAlert] (sender) in
@@ -774,21 +1208,25 @@ extension HomeViewController {
                 if prime == "Yes" {
                     if self.validateTimeDifference(code: code) {
                         let weightTextField = (bucketAlert?.textFields?[0])!
+                        let maxDFT = (bucketAlert?.textFields?[1])!
                         let weight = weightTextField.text ?? ""
-                        if weight != "" {
+                        let dftmaxStr = maxDFT.text ?? ""
+                        if weight != "" && dftmaxStr != "" {
 //                                                                self.navigationController?.popViewController(animated: true)
                             self.barcodeTextField.text = code
-                            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "", dft: weight)
+                            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "", dft: "", dftMin: weight, maxDft: dftmaxStr)
                         }
                     }
                 } else {
                     //  if self.validateTimeDifference(code: code) {
                     let weightTextField = (bucketAlert?.textFields?[0])!
                     let weight = weightTextField.text ?? ""
-                    if weight != "" {
+                    let maxDFT = (bucketAlert?.textFields?[1])!
+                    let dftmaxStr = maxDFT.text ?? ""
+                    if weight != "" && dftmaxStr != ""  {
 //                                                            self.navigationController?.popViewController(animated: true)
                         self.barcodeTextField.text = code
-                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "", dft: weight)
+                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "", dft: "", dftMin: weight, maxDft: dftmaxStr)
                     }
                     // }
                 }
@@ -805,78 +1243,7 @@ extension HomeViewController {
             
         }
         
-        //        bucketAlert.addTextField { (textField) in
-        //            textField.placeholder = "Enter Weight"
-        //            textField.keyboardType = .decimalPad
-        //        }
-        
-//        bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
-//                                            handler: { [weak bucketAlert] (sender) in
-//                                                if alreadyScaned {
-//                                                    if prime == "Yes" {
-//                                                        if self.validateTimeDifference(code: code) {
-//                                                            let weightTextField = (bucketAlert?.textFields?[0])!
-//                                                            let weight = weightTextField.text ?? ""
-//                                                            if weight != "" {
-////                                                                self.navigationController?.popViewController(animated: true)
-//                                                                self.barcodeTextField.text = code
-//                                                                self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "")
-//                                                            }else {
-////                                                                self.navigationController?.popViewController(animated: true)
-//                                                            }
-//                                                        }
-//                                                    } else {
-//                                                        //  if self.validateTimeDifference(code: code) {
-//                                                        let weightTextField = (bucketAlert?.textFields?[0])!
-//                                                        let weight = weightTextField.text ?? ""
-//                                                        if weight != "" {
-////                                                            self.navigationController?.popViewController(animated: true)
-//                                                            self.barcodeTextField.text = code
-//                                                            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "")
-//                                                        }else {
-////                                                            self.navigationController?.popViewController(animated: true)
-//                                                        }
-//                                                        // }
-//                                                    }
-//                                                } else {
-//
-//
-//                                                }
-//                                                //                                                }else {
-//                                                //                                                   // self.yesnowstate()
-//                                                //                                                    if self.option == "Yes" {
-//                                                //                                                        let bucketTextField = (bucketAlert?.textFields?[0])!
-//                                                //                                                        bucketNumber = bucketTextField.text ?? ""
-//                                                //                                                        if bucketNumber != "" {
-//                                                //                                                            self.barcodeTextField.text = code
-//                                                //                                                            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: bucketNumber, coil_no: "", primerreapply: self.option)
-//                                                //                                                            self.navigationController?.popViewController(animated: true)
-//                                                //
-//                                                //                                                        } else {
-//                                                //                                                            self.navigationController?.popViewController(animated: true)
-//                                                //                                                        }
-//                                                //                                                    } else {
-//                                                //
-//                                                //                                                        let bucketTextField = (bucketAlert?.textFields?[0])!
-//                                                //                                                        bucketNumber = bucketTextField.text ?? ""
-//                                                //                                                        if bucketNumber != "" {
-//                                                //                                                            self.barcodeTextField.text = code
-//                                                //                                                            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: bucketNumber, coil_no: "", primerreapply: self.option)
-//                                                //                                                            self.navigationController?.popViewController(animated: true)
-//                                                //
-//                                                //                                                        } else {
-//                                                //                                                            self.navigationController?.popViewController(animated: true)
-//                                                //                                                        }
-//                                                //                                                    }
-//                                                //
-//                                                //                                                }
-//        }))
-//
-//        bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel,handler: { (_) in
-//        }))
-//        self.navigationController?.popViewController(animated: true)
-//        self.present(bucketAlert, animated: true,completion: nil)
-        
+       
     }
     
     
@@ -968,10 +1335,13 @@ extension HomeViewController {
             
         }))
         refreshAlert.addAction(UIAlertAction(title: "No", style: .cancel, handler: { (action: UIAlertAction!) in
-            print("Handle Cancel Logic here")
+            print("Handle Cancel Logic here======", action.title!)
             self.option = action.title!
-            self.checkandGet_CurrentRMtr(code: code, alreadyScaned: false)
-//            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: self.option)
+            
+            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: self.option, lotno: "")
+
+          //  self.checkandGet_CurrentRMtr(code: code, alreadyScaned: false)
+            //self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: self.option)
         }))
         self.navigationController?.popViewController(animated: true)
         self.present(refreshAlert, animated: true, completion: nil)
@@ -990,56 +1360,56 @@ extension HomeViewController {
                 }
             }
         }
-        
-        let bucketAlert = UIAlertController(title: "Enter Bucket Number and Weight",
-                                            message: nil,
-                                            preferredStyle: .alert)
-        if !alreadyScaned {
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter Bucket Number"
-            }
-        }
-        bucketAlert.addTextField { (textField) in
-            textField.placeholder = "Enter Weight"
-            textField.keyboardType = .decimalPad
-        }
-        
-        bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
-                                            handler: { [weak bucketAlert] (sender) in
-                                                if alreadyScaned {
-                                                    let weightTextField = (bucketAlert?.textFields?[0])!
-                                                    let weight = weightTextField.text ?? ""
-                                                    if weight != "" {
+//        
+//        let bucketAlert = UIAlertController(title: "Enter Bucket Number and Weight",
+//                                            message: nil,
+//                                            preferredStyle: .alert)
+//        if !alreadyScaned {
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Bucket Number"
+//            }
+//        }
+//        bucketAlert.addTextField { (textField) in
+//            textField.placeholder = "Enter Weight"
+//            textField.keyboardType = .decimalPad
+//        }
+//        
+//        bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
+//                                            handler: { [weak bucketAlert] (sender) in
+//                                                if alreadyScaned {
+//                                                    let weightTextField = (bucketAlert?.textFields?[0])!
+//                                                    let weight = weightTextField.text ?? ""
+//                                                    if weight != "" {
                                                         self.navigationController?.popViewController(animated: true)
                                                         self.barcodeTextField.text = code
-                                                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "")
-                                                    }else {
-                                                        self.navigationController?.popViewController(animated: true)
-                                                    }
-                                                }else {
-                                                    let bucketTextField = (bucketAlert?.textFields?[0])!
-                                                    let bucketNumber = bucketTextField.text ?? ""
-                                                    let weightTextField = (bucketAlert?.textFields?[1])!
-                                                    let weight = weightTextField.text ?? ""
-                                                    if bucketNumber != "" && weight != "" {
-                                                        self.navigationController?.popViewController(animated: true)
-                                                        self.barcodeTextField.text = code
-                                                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: bucketNumber, coil_no: "", primerreapply: "")
-                                                    }else {
-                                                        self.navigationController?.popViewController(animated: true)
-                                                    }
-                                                }
-        }))
-        
-        bucketAlert.addAction(UIAlertAction(title: "Cancel",
-                                            style: .cancel,
-                                            handler: { (_) in
-                                                self.navigationController?.popViewController(animated: true)
-        }))
-        
-        self.present(bucketAlert,
-                     animated: true,
-                     completion: nil)
+                                                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "")
+//                                                    }else {
+//                                                        self.navigationController?.popViewController(animated: true)
+//                                                    }
+//                                                }else {
+//                                                    let bucketTextField = (bucketAlert?.textFields?[0])!
+//                                                    let bucketNumber = bucketTextField.text ?? ""
+//                                                    let weightTextField = (bucketAlert?.textFields?[1])!
+//                                                    let weight = weightTextField.text ?? ""
+//                                                    if bucketNumber != "" && weight != "" {
+//                                                        self.navigationController?.popViewController(animated: true)
+//                                                        self.barcodeTextField.text = code
+//                                                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: bucketNumber, coil_no: "", primerreapply: "")
+//                                                    }else {
+//                                                        self.navigationController?.popViewController(animated: true)
+//                                                    }
+//                                                }
+//        }))
+//        
+//        bucketAlert.addAction(UIAlertAction(title: "Cancel",
+//                                            style: .cancel,
+//                                            handler: { (_) in
+//                                                self.navigationController?.popViewController(animated: true)
+//        }))
+//        
+//        self.present(bucketAlert,
+//                     animated: true,
+//                     completion: nil)
         
     }
     
@@ -1058,43 +1428,66 @@ extension HomeViewController {
             }
         }
         
-        if alreadyScaned {
+        if !alreadyScaned {
             self.navigationController?.popViewController(animated: true)
-            self.barcodeTextField.text = code
-            self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "")
-        } else {
-            let bucketAlert = UIAlertController(title: "Enter Coil Number",
+            let bucketAlert = UIAlertController(title: "Enter Coil No. 2",
                                                 message: nil,
                                                 preferredStyle: .alert)
-            
             bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter Coil Number"
+                textField.placeholder = "Enter Coil No. 2"
             }
             bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
                                                 handler: { [weak bucketAlert] (sender) in
                                                     
-                                                    let bucketTextField = (bucketAlert?.textFields?[0])!
-                                                    let bucketNumber = bucketTextField.text ?? ""
-                                                    
-                                                    if bucketNumber != ""{
+            let bucketTextField = (bucketAlert?.textFields?[0])!
+            let bucketNumber = bucketTextField.text ?? ""
+            if bucketNumber != ""{
+                self.navigationController?.popViewController(animated: true)
+                self.barcodeTextField.text = code
+                self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", coilno2: bucketNumber)
+            } else {
+                self.navigationController?.popViewController(animated: true)
+            }
+            }))
+            
+            bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: { (_) in
+                            self.navigationController?.popViewController(animated: true)
+            }))
+            
+            self.present(bucketAlert,  animated: true,completion: nil)
+        } else {
+//            let bucketAlert = UIAlertController(title: "Enter Coil Number",
+//                                                message: nil,
+//                                                preferredStyle: .alert)
+//            
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Coil Number"
+//            }
+//            bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
+//                                                handler: { [weak bucketAlert] (sender) in
+//                                                    
+//                                                    let bucketTextField = (bucketAlert?.textFields?[0])!
+//                                                    let bucketNumber = bucketTextField.text ?? ""
+//                                                    
+//                                                    if bucketNumber != ""{
                                                         self.navigationController?.popViewController(animated: true)
                                                         self.barcodeTextField.text = code
-                                                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: bucketNumber, primerreapply: "")
-                                                    }else {
-                                                        self.navigationController?.popViewController(animated: true)
-                                                    }
+                                                        self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "")
+//                                                    }else {
+//                                                        self.navigationController?.popViewController(animated: true)
+//                                                    }
                                                     
-            }))
+//            }))
             
-            bucketAlert.addAction(UIAlertAction(title: "Cancel",
-                                                style: .cancel,
-                                                handler: { (_) in
-                                                    self.navigationController?.popViewController(animated: true)
-            }))
-            
-            self.present(bucketAlert,
-                         animated: true,
-                         completion: nil)
+//            bucketAlert.addAction(UIAlertAction(title: "Cancel",
+//                                                style: .cancel,
+//                                                handler: { (_) in
+//                                                    self.navigationController?.popViewController(animated: true)
+//            }))
+//            
+//            self.present(bucketAlert,
+//                         animated: true,
+//                         completion: nil)
             
             
         }
@@ -1103,7 +1496,7 @@ extension HomeViewController {
     
     
     func uploadForBucket(alreadyScanned: Bool, code: String, weigth: String, bucketNumber:String, coil_no:String, primerreapply: String,
-                         batchNo : String = "", temp : String = "", humidity : String = "", primerLtr : String = "", thinnerLtrBefore : String = "", thinnerAfter60 : String = "", balanceLtr : String = "", psrMtr : String = "", lotno : String = "", dft : String = "") {
+                         batchNo : String = "", temp : String = "", humidity : String = "", primerLtr : String = "", thinnerLtrBefore : String = "", thinnerAfter60 : String = "", balanceLtr : String = "", psrMtr : String = "", lotno : String = "", dft : String = "", balanceltr : String = "", balancekg : String = "", coilno2: String = "", dftMin: String = "", maxDft: String = "") {
         self.loaderView.isHidden = false
         let priority = UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
         var param:[String:Any] = [String:Any]()
@@ -1119,12 +1512,58 @@ extension HomeViewController {
                 "stage_priority"   : priority,
                 "primer_reapply": primerreapply,
                 "dft_\(priority)" : dft,
+                "dft_min_\(priority)" : dftMin,
+                "dft_max_\(priority)" : maxDft,
                 "lot_no_\(priority)" : lotno,
                 "batch_no_\(priority)" : batchNo,
                 "temp_\(priority)" : temp,
-                "humidity_\(priority)" : humidity
+                "humidity_\(priority)" : humidity,
+                "balance_ltr_\(priority)" : balanceltr,
+                "balance_kg_\(priority)" : balancekg,
+                "batch_plant": plant_type
             ]
-        } else {
+        } else if isStage12 {
+            param = [
+                "serial_no" : code,
+                "user_id"   : UserDefaults.standard.object(forKey: "kUserId") ?? "",
+                "latitude"  : self.latitutude,
+                "longitude" : self.longitude,
+                "coil_no" : coil_no,
+                "bucket_no_\(priority)" : bucketNumber,
+                alreadyScanned ? "weight_out" : "weight_in" : weigth,
+                "stage_priority"   : priority,
+                "primer_reapply": primerreapply,
+                "dft" : dft,
+                "dft_min_12" : dftMin,
+                "dft_max_12" : maxDft,
+                "lot_no" : lotno,  //currentLotNo
+                "batch_no" : batchNo,
+                "temp" : temp,
+                "humidity" : humidity,
+                "balance_ltr_12" : balanceltr,
+                "balance_kg_12" : balancekg,
+                "batch_plant": plant_type
+            ]
+        } else if SecondStagePriority && coilno2 != "" {
+            param = [
+                "serial_no" : code,
+                "user_id"   : UserDefaults.standard.object(forKey: "kUserId") ?? "",
+                "latitude"  : self.latitutude,
+                "longitude" : self.longitude,
+                "coil_no_2" : coilno2,
+                "coil_no" : coil_no,
+                "bucket_no_\(priority)" : bucketNumber,
+                alreadyScanned ? "weight_out" : "weight_in" : weigth,
+                "stage_priority"   : priority,
+                "primer_reapply": primerreapply,
+                "dft" : dft,
+                "lot_no" : lotno,
+                "batch_no" : batchNo,
+                "temp" : temp,
+                "humidity" : humidity,
+                "batch_plant": plant_type
+            ]
+        }  else {
             param = [
                 "serial_no" : code,
                 "user_id"   : UserDefaults.standard.object(forKey: "kUserId") ?? "",
@@ -1139,7 +1578,8 @@ extension HomeViewController {
                 "lot_no" : lotno,
                 "batch_no" : batchNo,
                 "temp" : temp,
-                "humidity" : humidity
+                "humidity" : humidity,
+                "batch_plant": plant_type
             ]
         }
         
@@ -1158,7 +1598,7 @@ extension HomeViewController {
                     if let apiError = dataResponse["error"] as? Bool,
                         !apiError {
                         //                        self.loadScanHistory()
-                    }else {
+                    } else {
                         //                   if error == true
                         self.show(alertWithTitle: "Server Alert",
                                   message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
@@ -1338,14 +1778,19 @@ extension HomeViewController {
             var bucketAlert = UIAlertController()
             bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
             bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter DFT"
+                textField.placeholder = "Enter Minimum DFT"
+            }
+            bucketAlert.addTextField { (textField) in
+                textField.placeholder = "Enter Maximum DFT"
             }
             bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
                                                 handler: { [weak bucketAlert] (sender) in
                 self.barcodeTextField.text = code
                 let bucketTextField = (bucketAlert?.textFields?[0])!
+                let bucketTextField2 = (bucketAlert?.textFields?[1])!
                 let dft = bucketTextField.text ?? ""
-                self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", dft: dft)
+                let maxdft = bucketTextField2.text ?? ""
+                self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", dft: "", dftMin: dft, maxDft: maxdft)
             
             }))
             bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
@@ -1407,33 +1852,38 @@ extension HomeViewController {
                 }
             }
         }
-        
+        self.navigationController?.popViewController(animated: true)
         if !alreadyScaned {
             self.navigationController?.popViewController(animated: true)
             checkandGet_CurrentRMtr(code: code, alreadyScaned: alreadyScaned)
             return
         } else {
-            bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter DFT"
-            }
+//            bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter DFT"
+//            }
             
-            var bucketAlert = UIAlertController()
-            bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter DFT"
-            }
-            bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
-                                                handler: { [weak bucketAlert] (sender) in
-                self.barcodeTextField.text = code
-                let bucketTextField = (bucketAlert?.textFields?[0])!
-                let dft = bucketTextField.text ?? ""
-                self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", dft: dft)
+//            var bucketAlert = UIAlertController()
+//            bucketAlert = UIAlertController(title: "Enter DFT", message: nil, preferredStyle: .alert)
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Minimum DFT"
+//            }
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Maximum DFT"
+//            }
+//            bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
+//                                                handler: { [weak bucketAlert] (sender) in
+//                self.barcodeTextField.text = code
+//                let bucketTextField = (bucketAlert?.textFields?[0])!
+//                let bucketTextField2 = (bucketAlert?.textFields?[1])!
+//                let dft = bucketTextField.text ?? ""
+//                let maxdft = bucketTextField2.text ?? ""
+                self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", dftMin: "", maxDft: "")
             
-            }))
-            bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
-            self.navigationController?.popViewController(animated: true)
-            present(bucketAlert, animated: true, completion: nil)
+//            }))
+//            bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+//            self.navigationController?.popViewController(animated: true)
+//            present(bucketAlert, animated: true, completion: nil)
         }
         
         //                bucketAlert.addTextField { (textField) in
@@ -1486,13 +1936,16 @@ extension HomeViewController {
     
     
     
-    func createNewOrExitingLotNumber(isnew : Bool, code: String, alreadyScaned : Bool) {
-        
+    func    createNewOrExitingLotNumber(isnew : Bool, code: String, alreadyScaned : Bool) {
         if !isnew {
             self.navigationController?.popViewController(animated: true)
             self.barcodeTextField.text = code
             self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: self.option, lotno: "\((self.currentLotNo))")
         } else {
+            if self.currentLotNo == 0 {
+                showAlertView(view: self, title: "ALERT", msg: "Lot No. can't not 0")
+                return
+            }
             var bucketAlert = UIAlertController()
             bucketAlert = UIAlertController(title: "Enter below Details", message: nil, preferredStyle: .alert)
             bucketAlert.addTextField { (textField) in
@@ -1500,14 +1953,24 @@ extension HomeViewController {
             }
             bucketAlert.addTextField { (textField) in
                 textField.placeholder = "Enter Temp"
+                textField.keyboardType = .numberPad
             }
             bucketAlert.addTextField { (textField) in
                 textField.placeholder = "Enter Humidity"
             }
-            
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter Thinner Value"
-            }
+//            bucketAlert.addTextField { (textField) in
+//                if isStage12 {
+//                    textField.placeholder = "Enter Thinner Ltr"
+//                } else {
+//                    textField.placeholder = "Enter Thinner Value"
+//                }
+//            }
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Previous Lot Balance (ltr)"
+//            }
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Previous Lot Balance (Kg)"
+//            }
             
             bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
                                                 handler: { [weak bucketAlert] (sender) in
@@ -1515,17 +1978,34 @@ extension HomeViewController {
                 let batchNo = (bucketAlert?.textFields?[0])!.text ?? ""
                 let temp = (bucketAlert?.textFields?[1])!.text ?? ""
                 let humidity = (bucketAlert?.textFields?[2])!.text ?? ""
-                let enterthinnerValue = (bucketAlert?.textFields?[3])!.text ?? ""
+//                let enterthinnerValue = (bucketAlert?.textFields?[3])!.text ?? ""
+//                let previouslotLtr = (bucketAlert?.textFields?[4])!.text ?? ""
+//                let previouslotKg = (bucketAlert?.textFields?[5])!.text ?? ""
+//                
+//                if batchNo != "" && temp != "" && humidity != "" && enterthinnerValue != "" && previouslotLtr != "" && previouslotKg != "" {
                 
-                if batchNo != "" && temp != "" && humidity != "" && enterthinnerValue != "" {
+                 if batchNo != "" && temp != "" && humidity != "" {
+//                    let doubleTemp = Double(temp) ?? 0
+//                    if doubleTemp > 38 {
+//                        self.navigationController?.popViewController(animated: true)
+//                        showAlertView(view: self, title: "ALERT", msg: "Temperature high")
+//                        return
+//                    } else if doubleTemp < 14 {
+//                        self.navigationController?.popViewController(animated: true)
+//                        showAlertView(view: self, title: "ALERT", msg: "Temperature low")
+//                        return
+//                    }
+                    
                     self.navigationController?.popViewController(animated: true)
-                    DispatchQueue.global(qos: .background).async {
-                      self.addThinnerAPICall(thinnerVal: enterthinnerValue, isfromCreateLoad: true)
-                    }
+//                    DispatchQueue.global(qos: .background).async {
+//                      self.addThinnerAPICall(thinnerVal: enterthinnerValue, isfromCreateLoad: true)
+//                    }
                     self.barcodeTextField.text = code
-                    self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply:  self.option, batchNo: batchNo, temp: temp, humidity: humidity, lotno: "\((self.currentLotNo+1))")
-                }else {
+                    let newLotNo = (self.currentLotNo+1)
+                    self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply:  self.option, batchNo: batchNo, temp: temp, humidity: humidity, lotno: "\(newLotNo)", balanceltr: "", balancekg: "")
+                } else {
                     self.navigationController?.popViewController(animated: true)
+                    showAlertView(view: self, title: "ALERT", msg: "Please enter all details")
                 }
 //            })
                 
@@ -1541,64 +2021,92 @@ extension HomeViewController {
 
     
     func createNewOrExitingLotNumberStage17(isnew : Bool, code: String, alreadyScaned : Bool) {
+        self.navigationController?.popViewController(animated: true)
         if !isnew {
-            self.navigationController?.popViewController(animated: true)
-            var bucketAlert = UIAlertController()
-            bucketAlert = UIAlertController(title: "Enter Weight", message: nil, preferredStyle: .alert)
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter Weight"
-                textField.keyboardType = .decimalPad
-            }
-            bucketAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak bucketAlert] (sender) in
-                let weight = (bucketAlert?.textFields?[0])!.text ?? ""
-                self.barcodeTextField.text = code
-                 self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "", lotno: "\((self.currentLotNo))")
-            }))
-            bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
-            self.present(bucketAlert, animated: true, completion: nil)
+           
+//            var bucketAlert = UIAlertController()
+//            bucketAlert = UIAlertController(title: "Enter Weight", message: nil, preferredStyle: .alert)
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Weight"
+//                textField.keyboardType = .decimalPad
+//            }
+//            bucketAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak bucketAlert] (sender) in
+//                let weight = (bucketAlert?.textFields?[0])!.text ?? ""
+//                self.barcodeTextField.text = code
+                 self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", lotno: "\((self.currentLotNo))")
+//            }))
+//            bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+//            self.present(bucketAlert, animated: true, completion: nil)
     
         } else {
+            if self.currentLotNo == 0 {
+                showAlertView(view: self, title: "ALERT", msg: "Lot No. can't not 0")
+                return
+            }
+            
             var bucketAlert = UIAlertController()
             bucketAlert = UIAlertController(title: "Enter below Details", message: nil, preferredStyle: .alert)
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter Weight"
-                textField.keyboardType = .decimalPad
-            }
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Weight"
+//                textField.keyboardType = .decimalPad
+//            }
             bucketAlert.addTextField { (textField) in
                 textField.placeholder = "Enter Batch Number"
                 textField.keyboardType = .default
             }
             bucketAlert.addTextField { (textField) in
                 textField.placeholder = "Enter Temp"
-                textField.keyboardType = .default
+                textField.keyboardType = .numberPad
             }
             bucketAlert.addTextField { (textField) in
                 textField.placeholder = "Enter Humidity"
                 textField.keyboardType = .default
             }
-            bucketAlert.addTextField { (textField) in
-                textField.placeholder = "Enter Thinner Value"
-                textField.keyboardType = .default
-            }
-            
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Thinner Value"
+//                textField.keyboardType = .default
+//            }
+//            
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Previous Lot Balance (ltr)"
+//            }
+//            
+//            bucketAlert.addTextField { (textField) in
+//                textField.placeholder = "Enter Previous Lot Balance (Kg)"
+//            }
             
             bucketAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak bucketAlert] (sender) in
-                
-                let weight = (bucketAlert?.textFields?[0])!.text ?? ""
-                let batchNo = (bucketAlert?.textFields?[1])!.text ?? ""
-                let temp = (bucketAlert?.textFields?[2])!.text ?? ""
-                let humidity = (bucketAlert?.textFields?[3])!.text ?? ""
-                let enterthinner = (bucketAlert?.textFields?[4])!.text ?? ""
+//                let weight = (bucketAlert?.textFields?[0])!.text ?? ""
+                let batchNo = (bucketAlert?.textFields?[0])!.text ?? ""
+                let temp = (bucketAlert?.textFields?[1])!.text ?? ""
+                let humidity = (bucketAlert?.textFields?[2])!.text ?? ""
+//                let enterthinner = (bucketAlert?.textFields?[4])!.text ?? ""
+//                let previouslotLtr = (bucketAlert?.textFields?[5])!.text ?? ""
+//                let previouslotKg = (bucketAlert?.textFields?[6])!.text ?? ""
 
-                if batchNo != "" && temp != "" && humidity != "" && weight != "" && enterthinner != "" {
-                    self.navigationController?.popViewController(animated: true)
+//                if batchNo != "" && temp != "" && humidity != "" && weight != "" && enterthinner != "" && previouslotLtr != "" && previouslotKg != "" {
+                    if batchNo != "" && temp != "" && humidity != "" {
+//
+//                    let doubleTemp = Double(temp) ?? 0
+//                    if doubleTemp > 38 {
+//                        self.navigationController?.popViewController(animated: true)
+//                        showAlertView(view: self, title: "ALERT", msg: "Temperature high")
+//                        return
+//                    } else if doubleTemp < 14 {
+//                        self.navigationController?.popViewController(animated: true)
+//                        showAlertView(view: self, title: "ALERT", msg: "Temperature low")
+//                        return
+//                    }
+//                    self.navigationController?.popViewController(animated: true)
                     self.barcodeTextField.text = code
-                    DispatchQueue.global(qos: .background).async {
-                      self.addThinnerAPICall(thinnerVal: enterthinner, isfromCreateLoad: true)
-                    }
-                    self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: weight, bucketNumber: "", coil_no: "", primerreapply: "", batchNo: batchNo, temp: temp, humidity: humidity, lotno: "\((self.currentLotNo+1))")
+//                    DispatchQueue.global(qos: .background).async {
+//                      self.addThinnerAPICall(thinnerVal: enterthinner, isfromCreateLoad: true)
+//                    }
+                    let newLotNo = (self.currentLotNo+1)
+                    self.uploadForBucket(alreadyScanned: alreadyScaned, code: code, weigth: "", bucketNumber: "", coil_no: "", primerreapply: "", batchNo: batchNo, temp: temp, humidity: humidity, lotno: "\(newLotNo)", balanceltr: "", balancekg: "")
                 }else {
                     self.navigationController?.popViewController(animated: true)
+                    showAlertView(view: self, title: "ALERT", msg: "Please enter all details")
                 }
 //            })
                 
@@ -1652,17 +2160,17 @@ extension HomeViewController {
                 cuurentLot = (currentLotNo+1)
             }
     
-            var param = ["thinner_ltr" : thinnerVal, "lot_no"  : cuurentLot, "current_rmtr" : curentRmtrvalue] as [String : Any]
+            var param = ["thinner_ltr" : thinnerVal, "lot_no"  : cuurentLot, "current_rmtr" : curentRmtrvalue, "batch_plant": plant_type] as [String : Any]
             var urlStr = UrlPaths.addThinner
             if checkYESNOPriority {
                 urlStr = UrlPaths.addThinnerfor16Stage
-                param = ["thinner_ltr_16" : thinnerVal, "lot_no_16"  : cuurentLot, "current_rmtr_16" : curentRmtrvalue] as [String : Any]
+                param = ["thinner_ltr_16" : thinnerVal, "lot_no_16"  : cuurentLot, "current_rmtr_16" : curentRmtrvalue, "batch_plant": plant_type] as [String : Any]
             } else if checkTimePriority {
                 urlStr = UrlPaths.addThinnerfor17Stage
-                param = ["thinner_ltr_17" : thinnerVal, "lot_no_17"  : cuurentLot, "current_rmtr_17" : curentRmtrvalue] as [String : Any]
+                param = ["thinner_ltr_17" : thinnerVal, "lot_no_17"  : cuurentLot, "current_rmtr_17" : curentRmtrvalue, "batch_plant": plant_type] as [String : Any]
             }
             print("params:-\(param)")
-            print("Add thinner api name :",urlStr )
+            print("Add thinner api name :",urlStr)
             NetwokHandler.post(url: urlStr, object: param) { (response, error) in
                 if !isfromCreateLoad {
                     self.loaderView.isHidden = true
@@ -1671,7 +2179,7 @@ extension HomeViewController {
                     DispatchQueue.main.async {
                         self.show(alertWithTitle: "Server Alert", message: error ?? "")
                     }
-                }else {
+                } else {
                     if let dataResponse = response {
                         print(dataResponse)
                         if !isfromCreateLoad {
@@ -1696,14 +2204,16 @@ extension HomeViewController {
     
     
     
-    func CheckCurrentRMtrAndShowBothButtons(showBothButton : Bool,alreadyScaned : Bool, code : String, rmtr : String, shade : String = "") {
+    func CheckCurrentRMtrAndShowBothButtons(showBothButton : Bool,alreadyScaned : Bool, code : String, rmtr : String, shade : String = "", showCreate_new_lot: Bool = true) {
         
         if isStage12 || checkYESNOPriority {
             let refreshAlert = UIAlertController(title: "R.Mtr in Current Lot: \(rmtr)", message: "", preferredStyle: UIAlertController.Style.alert)
-            refreshAlert.addAction(UIAlertAction(title: "Create New Lot", style: .default, handler: { (action: UIAlertAction!) in
-                  print("Handle Ok logic here")
-                    self.createNewOrExitingLotNumber(isnew: true, code: code, alreadyScaned: alreadyScaned)
-            }))
+            if showCreate_new_lot {
+                refreshAlert.addAction(UIAlertAction(title: "Create New Lot", style: .default, handler: { (action: UIAlertAction!) in
+                      print("Handle Ok logic here")
+                        self.createNewOrExitingLotNumber(isnew: true, code: code, alreadyScaned: alreadyScaned)
+                }))
+            }
             if showBothButton {
                 refreshAlert.addAction(UIAlertAction(title: "Use Existing Lot", style: .default, handler: { (action: UIAlertAction!) in
                         self.createNewOrExitingLotNumber(isnew: false, code: code, alreadyScaned: alreadyScaned)
@@ -1713,9 +2223,12 @@ extension HomeViewController {
         } else if checkTimePriority {
             
             let refreshAlert = UIAlertController(title: "Shade To be used is \(shade)\n R.Mtr in Current Lot: \(rmtr)", message: "", preferredStyle: UIAlertController.Style.alert)
-            refreshAlert.addAction(UIAlertAction(title: "Create New Lot", style: .default, handler: { (action: UIAlertAction!) in
-                  print("Handle Ok logic here")
-                       self.createNewOrExitingLotNumberStage17(isnew: true, code: code, alreadyScaned: alreadyScaned)            }))
+            if showCreate_new_lot {
+                refreshAlert.addAction(UIAlertAction(title: "Create New Lot", style: .default, handler: { (action: UIAlertAction!) in
+                      print("Handle Ok logic here")
+                           self.createNewOrExitingLotNumberStage17(isnew: true, code: code, alreadyScaned: alreadyScaned)
+                }))
+            }
             if showBothButton {
                 refreshAlert.addAction(UIAlertAction(title: "Use Existing Lot", style: .default, handler: { (action: UIAlertAction!) in
                     self.createNewOrExitingLotNumberStage17(isnew: false, code: code, alreadyScaned: alreadyScaned)
@@ -1723,41 +2236,116 @@ extension HomeViewController {
             }
             present(refreshAlert, animated: true, completion: nil)
         }
-        
-//
-//        let refreshAlert = UIAlertController(title: "Select One", message: "", preferredStyle: UIAlertController.Style.alert)
-//        refreshAlert.addAction(UIAlertAction(title: "Create New Lot", style: .default, handler: { (action: UIAlertAction!) in
-//              print("Handle Ok logic here")
-//            if isStage12 || checkYESNOPriority{
-//                self.createNewOrExitingLotNumber(isnew: true, code: code, alreadyScaned: alreadyScaned)
-//            } else if checkTimePriority {
-//                self.createNewOrExitingLotNumberStage17(isnew: true, code: code, alreadyScaned: alreadyScaned)
-//            }
-//        }))
-//        if showBothButton {
-//            refreshAlert.addAction(UIAlertAction(title: "Use Existing Lot", style: .default, handler: { (action: UIAlertAction!) in
-//                if isStage12 || checkYESNOPriority {
-//                    self.createNewOrExitingLotNumber(isnew: false, code: code, alreadyScaned: alreadyScaned)
-//                } else if checkTimePriority {
-//                    self.createNewOrExitingLotNumberStage17(isnew: false, code: code, alreadyScaned: alreadyScaned)
-//                }
-//            }))
-//        }
-//        present(refreshAlert, animated: true, completion: nil)
     }
     
     
     
+    func getMinMaxValue() {
+        NetwokHandler.get(url: .getMinMaxvalue(plant_type)) { (response, error) in
+            self.loaderView.isHidden = true
+            if error != nil {
+                self.show(alertWithTitle: "Server Alert",
+                          message: error ?? "")
+            }else {
+                // SafeCasting Response
+                if let dataResponse = response {
+                    print(dataResponse)
+                    if let apiError = dataResponse["error"] as? Bool,
+                        !apiError {
+                        if let data = dataResponse["data"] as? [[String:Any]] {
+                            if data.count > 0 {
+                                if isStage12 {
+                                    let minvalue12 = data[0]["minimum_12"] as? String ?? ""
+                                    let maxvalue12 = data[0]["maximum_12"] as? String ?? ""
+                                    self.minimumvalue = Double(minvalue12) ?? 0
+                                    self.maximunvalue = Double(maxvalue12) ?? 0
+                                } else if checkYESNOPriority {
+                                    let minvalue16 = data[0]["minimum_16"] as? String ?? ""
+                                    let maxvalue16 = data[0]["maximum_16"] as? String ?? ""
+                                    self.minimumvalue = Double(minvalue16) ?? 0
+                                    self.maximunvalue = Double(maxvalue16) ?? 0
+
+                                } else if checkTimePriority {
+                                    let minvalue17 = data[0]["minimum_17"] as? String ?? ""
+                                    let maxvalue17 = data[0]["maximum_17"] as? String ?? ""
+                                    self.minimumvalue = Double(minvalue17) ?? 0
+                                    self.maximunvalue = Double(maxvalue17) ?? 0
+                                }
+                            }
+                        }
+                    }else {
+                        self.show(alertWithTitle: "Server Alert",
+                                  message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
+                    }
+                    
+                }
+                
+            }
+        }
+    }
+    
+    
+//    func needToCheckNeedWeightIn(code : String, alreadyScaned : Bool) {
+//        self.loaderView.isHidden = false
+//        let param:[String:Any] = ["serial_no" : code, "batch_plant": plant_type]
+//        print("params>>>>",param)
+//        print("API NAME>>>>", UrlPaths.checkNeedToCheckWeightIn)
+//        NetwokHandler.post(url: UrlPaths.checkNeedToCheckWeightIn, object: param) { (response, error) in
+//            self.loaderView.isHidden = true
+//            if error != nil {
+//                self.show(alertWithTitle: "Server Alert", message: error ?? "")
+//            }else {
+//                //SafeCasting Response
+//                if let dataResponse = response {
+//                    print(dataResponse)
+//                    if let apiError = dataResponse["error"] as? Bool,
+//                       !apiError {
+//                        let data = dataResponse
+//                        let raditorcountstatus = data["raditorcountstatus"] as? String ?? ""
+//                        print("Raditorcountstatus ==>", raditorcountstatus)
+//                        if data["raditorcountstatus"] as? String ?? "" == "1" {
+//                            print("Need to show pop up ==>")
+////                            var bucketAlert = UIAlertController()
+////                            bucketAlert = UIAlertController(title: "Enter Weight", message: nil, preferredStyle: .alert)
+////                            bucketAlert.addTextField { (textField) in
+////                                textField.placeholder = "Enter Weight"
+////                            }
+////                            bucketAlert.addAction(UIAlertAction(title: "OK", style: .default,
+////                                                                handler: { [weak bucketAlert] (sender) in
+////                                self.barcodeTextField.text = code
+////                                let weightTextField = (bucketAlert?.textFields?[0])!
+////                                if weightTextField.text ?? "" != "" {
+////                                    self.uploadScan(code: code, withWeight: weightTextField.text ?? "", isStage14: false, WeightofStiffner: "", Weightoffin: "", Weightofpipe: "")
+////                                }
+////                            }))
+////                            bucketAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+////                            self.present(bucketAlert, animated: true, completion: nil)
+//                            self.getRadiratorCountAPIForStage21(code: code, askweight: true)
+//                        } else {
+//                            
+//                            self.getRadiratorCountAPIForStage21(code: code)
+//                            
+//                            
+////                            self.uploadScan(code: code, withWeight: "", isStage14: false, WeightofStiffner: "", Weightoffin: "", Weightofpipe: "")
+//                        }
+//                       
+//                    }
+//                }
+//            }
+//        }
+//    }
+//    
+    
     //MARK: CHECK CURRENT RMTR TOTAL VALUE
     func checkandGet_CurrentRMtr(code : String, alreadyScaned : Bool) {
         self.loaderView.isHidden = false
-        let param:[String:Any] = ["serial_no" : code]
-        var url = UrlPaths.getRMtr12Stage
+        let param:[String:Any] = ["serial_no" : code, "batch_plant": plant_type]
+        var url = UrlPaths.getBatchMessage12
         if checkYESNOPriority {
-            url = UrlPaths.getRMtr16Stage
+            url = UrlPaths.getBatchMessage16
         }
         else if checkTimePriority {
-            url = UrlPaths.getRMtr17Stage
+            url = UrlPaths.getBatchMessage17
         }
         print("params>>>>",param)
         print("API NAME>>>>",url)
@@ -1771,33 +2359,37 @@ extension HomeViewController {
                     print(dataResponse)
                         if let apiError = dataResponse["error"] as? Bool,
                             !apiError {
-                            if let data = dataResponse["data"] as? [String:Any] {
-                                if let finalRmtr = data["finalrmtr"] as? Double {
-                                    if finalRmtr > 320 {
-                                        print("RMTR INT: \(finalRmtr)")
-                                        print("Disable use existing lot")
-                                        if isStage12 || checkYESNOPriority {  //STAGE 12
-                                            self.CheckCurrentRMtrAndShowBothButtons(showBothButton: false, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)")
-                                        } else if checkTimePriority { //STAGE 17
-                                           let shade = data["shade"] as? String ?? ""
-                                            self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: true, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)")
-                                        }
-                                    } else {
-                                        print("Final : ", finalRmtr)
-                                        if isStage12 || checkYESNOPriority {
-                                            DispatchQueue.main.async {
-                                                self.CheckCurrentRMtrAndShowBothButtons(showBothButton: true, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)")
-                                            }
-                                        } else if checkTimePriority {   //STAGE 17
-                                            let shade = data["shade"] as? String ?? ""
-                                            self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: true, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)")
-                                        }
+                             let data = dataResponse
+                                let finalRmtr = data["finalrmtr"] as? Double ?? 0
+                                if data["create_new_lot"] as? Int == 1 {
+                                    
+                                    if isStage12 || checkYESNOPriority {  //STAGE 12
+                                        self.CheckCurrentRMtrAndShowBothButtons(showBothButton: false, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)")
+                                    } else if checkTimePriority { //STAGE 17
+                                        let shade = data["shade"] as? String ?? ""
+                                        self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: false, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)")
                                     }
+                                    
+                                    
+                                } else {
+                                    
+                                    if isStage12 || checkYESNOPriority {
+                                        DispatchQueue.main.async {
+                                            self.CheckCurrentRMtrAndShowBothButtons(showBothButton: true, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)", showCreate_new_lot: false)
+                                        }
+                                    } else if checkTimePriority {   //STAGE 17
+                                        let shade = data["shade"] as? String ?? ""
+                                        self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: true, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)", show_createNewbtn: false)
+                                    } else {
+                                        print("Nothing is happening..")
+                                    }
+                                    
                                 }
-                            } else {
-                                self.show(alertWithTitle: "Server Alert",
-                                          message: "Something wrong with data type.")
-                            }
+                                
+//                            } else {
+//                                self.show(alertWithTitle: "Server Alert",
+//                                          message: "Something wrong with data type.")
+//                            }
                   }else {
                         //                   if error == true
                         self.show(alertWithTitle: "Server Alert",
@@ -1808,13 +2400,88 @@ extension HomeViewController {
             }
         }
     
+    
+//    //MARK: CHECK CURRENT RMTR TOTAL VALUE
+//    func checkandGet_CurrentRMtr(code : String, alreadyScaned : Bool) {
+//        self.loaderView.isHidden = false
+//        let param:[String:Any] = ["serial_no" : code, "batch_plant": plant_type]
+//        var url = UrlPaths.getRMtr12Stage
+//        if checkYESNOPriority {
+//            url = UrlPaths.getRMtr16Stage
+//        }
+//        else if checkTimePriority {
+//            url = UrlPaths.getRMtr17Stage
+//        }
+//        print("params>>>>",param)
+//        print("API NAME>>>>",url)
+//        NetwokHandler.post(url: url, object: param) { (response, error) in
+//            self.loaderView.isHidden = true
+//            if error != nil {
+//                self.show(alertWithTitle: "Server Alert", message: error ?? "")
+//            }else {
+//                //SafeCasting Response
+//                if let dataResponse = response {
+//                    print(dataResponse)
+//                        if let apiError = dataResponse["error"] as? Bool,
+//                            !apiError {
+//                            if let data = dataResponse["data"] as? [String:Any] {
+//                                if let finalRmtr = data["finalrmtr"] as? Double {
+//                                    if finalRmtr > self.maximunvalue {
+//                                        print("RMTR INT: \(finalRmtr)")
+//                                        print("Disable use existing lot")
+//                                        if isStage12 || checkYESNOPriority {  //STAGE 12
+//                                            self.CheckCurrentRMtrAndShowBothButtons(showBothButton: false, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)")
+//                                        } else if checkTimePriority { //STAGE 17
+//                                            let shade = data["shade"] as? String ?? ""
+//                                            self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: false, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)")
+//                                        }
+//                                    } else if finalRmtr > self.minimumvalue && finalRmtr <= self.maximunvalue {
+//                                        print("Final : ", finalRmtr)
+//                                        if isStage12 || checkYESNOPriority {
+//                                            DispatchQueue.main.async {
+//                                                self.CheckCurrentRMtrAndShowBothButtons(showBothButton: true, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)")
+//                                            }
+//                                        } else if checkTimePriority {   //STAGE 17
+//                                            let shade = data["shade"] as? String ?? ""
+//                                            self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: true, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)")
+//                                        } else {
+//                                            print("Nothing is happening..")
+//                                        }
+//                                        
+//                                    } else {
+//                                        if isStage12 || checkYESNOPriority {
+//                                            DispatchQueue.main.async {
+//                                                self.CheckCurrentRMtrAndShowBothButtons(showBothButton: true, alreadyScaned: alreadyScaned, code: code, rmtr: "\(finalRmtr)", showCreate_new_lot: false)
+//                                            }
+//                                        } else if checkTimePriority {   //STAGE 17
+//                                            let shade = data["shade"] as? String ?? ""
+//                                            self.confirmationForShadeStage17(shade: shade, code: code, isShowButton: true, alreadyScaned: alreadyScaned, rmtr: "\(finalRmtr)", show_createNewbtn: false)
+//                                        } else {
+//                                            print("Nothing is happening..")
+//                                        }
+//                                    }
+//                                }
+//                            } else {
+//                                self.show(alertWithTitle: "Server Alert",
+//                                          message: "Something wrong with data type.")
+//                            }
+//                  }else {
+//                        //                   if error == true
+//                        self.show(alertWithTitle: "Server Alert",
+//                                  message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
+//                    }
+//                }
+//                }
+//            }
+//        }
+    
 
     
     //MARK: CONFIRMATION ALERT FOR SHADE = STAGE 17
-    func confirmationForShadeStage17(shade: String, code : String, isShowButton : Bool, alreadyScaned : Bool, rmtr : String) {
+    func confirmationForShadeStage17(shade: String, code : String, isShowButton : Bool, alreadyScaned : Bool, rmtr : String, show_createNewbtn: Bool = true) {
 //        let refreshAlert = UIAlertController(title: "Please Confirm Shade", message: "\(shade)", preferredStyle: UIAlertController.Style.alert)
 //        refreshAlert.addAction(UIAlertAction(title: "Confirm", style: .default, handler: { (action: UIAlertAction!) in
-            self.CheckCurrentRMtrAndShowBothButtons(showBothButton: isShowButton, alreadyScaned: alreadyScaned, code: code, rmtr: rmtr, shade: shade)
+            self.CheckCurrentRMtrAndShowBothButtons(showBothButton: isShowButton, alreadyScaned: alreadyScaned, code: code, rmtr: rmtr, shade: shade, showCreate_new_lot: show_createNewbtn)
 //        }))
 //        refreshAlert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: { (_) in
 //                self.navigationController?.popViewController(animated: true)
@@ -1823,4 +2490,5 @@ extension HomeViewController {
     }
     
 }
+
 

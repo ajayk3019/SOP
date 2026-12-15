@@ -27,18 +27,34 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         if #available(iOS 13.0, *) {
             window?.overrideUserInterfaceStyle = .light
         }
+        if #available(iOS 15.0, *) {
+            UITableView.appearance().sectionHeaderTopPadding = 0.0
+        }
         
         IQKeyboardManager.shared.enable = true
         if let _ = UserDefaults.standard.object(forKey: "kUserId") {
             let getStage = UserDefaults.standard.string(forKey: "kUserStage") ?? ""
             if getStage == "1"  {
-                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "AddStockVC") as! AddStockVC
-//                homeScreenNavigationVC =
+                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "SelectStage1Option") as! SelectStage1Option
                 let homeScreenNavigationVC = UINavigationController.init(rootViewController: homeVC)
                 homeScreenNavigationVC.setNavigationBarHidden(true, animated: false)
                 self.window?.rootViewController = homeScreenNavigationVC
                 self.window?.makeKeyAndVisible()
-            } else {
+                
+            } else if getStage == "22" {
+                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "Stage22DashBoardVC") as! Stage22DashBoardVC
+                let homeScreenNavigationVC = UINavigationController.init(rootViewController: homeVC)
+                homeScreenNavigationVC.setNavigationBarHidden(true, animated: false)
+                self.window?.rootViewController = homeScreenNavigationVC
+                self.window?.makeKeyAndVisible()
+            } else if getStage == "storeuser" {
+                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "StoreDashBoardVC") as! StoreDashBoardVC
+                let homeScreenNavigationVC = UINavigationController.init(rootViewController: homeVC)
+                homeScreenNavigationVC.setNavigationBarHidden(true, animated: false)
+                self.window?.rootViewController = homeScreenNavigationVC
+                self.window?.makeKeyAndVisible()
+            }
+            else {
                 let homeScreenNavigationVC = UINavigationController()
                 let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "HomeViewController") as! HomeViewController
                 homeScreenNavigationVC.viewControllers = [homeVC]
@@ -58,7 +74,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func goBackOnLOgin() {
         
-        let routeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "LoginViewController") as! LoginViewController
+        let routeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "SelectLoginTypeVC") as! SelectLoginTypeVC
         self.navigationController = UINavigationController.init(rootViewController: routeVC)
         self.navigationController.navigationBar.isHidden = true
 //        window = UIWindow.init(frame: CGRect.init(x: 0, y: 0, width: WINDOW_WIDTH, height: WINDOW_HEIGHT))

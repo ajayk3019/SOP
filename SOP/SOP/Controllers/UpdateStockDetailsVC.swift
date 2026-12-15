@@ -9,19 +9,23 @@
 import UIKit
 import Alamofire
 import CropViewController
-
+import DropDown
 
 protocol SuccessFullyAddedDelegate : AnyObject {
     func send_confirmation()
 }
 
 
-class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, UINavigationControllerDelegate, CropViewControllerDelegate  {
+class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, UINavigationControllerDelegate, CropViewControllerDelegate, PrimerDetailsDelegate  {
+   
+    
     
     var selectRowmaterial = ""
     var selectvender = ""
     var identidyArr = [String]()
     var selectImgname = [String]()
+    var allRawMaterialList = [[String: Any]]()
+    var rawMaterialList = [String]()
     
     @IBOutlet var loaderView: UIView!
 
@@ -29,6 +33,8 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
     var picker = UIImagePickerController();
     
     @IBOutlet weak var tableview : UITableView!
+   // @IBOutlet weak var selectRawMaterialText : UITextField!
+    
     @IBOutlet weak var nextBtn: UIButton!
     var kantaSlip = UIImage()
     var invoiceImg = UIImage()
@@ -42,12 +48,12 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
     var getCurrentCoilNo = Int()
     var delegate : SuccessFullyAddedDelegate?
     var isload = false
-
+    let selectDropDown = DropDown()
+    var selectRawMaterialID = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
         print("Fitting" , fittingType)
-//
     }
 
     
@@ -67,9 +73,9 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
             if selectRowmaterial == "Coil" {
                 self.getLastCoiltAPI()
             }
+            //self.getRawMaterialDropDownLsitAPI()
         }
     }
-    
     
     
     
@@ -97,14 +103,33 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
             identidyArr = ["Batch No.", "Total Ltr", "Stage", "Invoice No.", "TC", "Invoice"]
             selectImgname = ["","","", "", "No Image", "No Image"]
         } else if selectRowmaterial == "Coil" {
-            if selectvender == "Jennex" {
+            if selectvender.contains("Jenex") || selectvender.contains("Jennex") {
                 identidyArr = ["Coil Weight","Coil Thickness","Invoice No.","Coil Challan To Jennex", "Challan From Jennex", "Coil Slip", "Coil TC", "Coil Invoice"]
                 selectImgname = ["","","","No Image","No Image","No Image", "No Image", "No Image"]
-            } else if selectvender == "Posco"  {
+            } else {
                 identidyArr =  ["Coil Weight","Coil Thickness","Invoice No.","Packing List", "Coil TC", "Coil Invoice"]
                 selectImgname = ["","", "","No Image","No Image","No Image"]
             }
         }
+    }
+    
+    
+    
+//    func showSelectDropDown() {
+//        selectDropDown.anchorView = selectRawMaterialText
+//        selectDropDown.dataSource = rawMaterialList
+//        selectDropDown.selectionAction = { [unowned self] (index: Int, item: String) in
+//              print("Selected item: \(item) at index: \(index)")
+//              selectRawMaterialText.text = item
+//              self.selectRawMaterialID = "\(self.allRawMaterialList[index]["id"] as? Int ?? 0)"
+//              print("SELECT RAW ID =", self.allRawMaterialList[index]["id"] as? Int ?? 0)
+//        }
+//        selectDropDown.width = 250
+//    }
+    
+    
+    @IBAction func openRawDropDown(_ sender : UIButton) {
+           selectDropDown.show()
     }
 
     
@@ -136,8 +161,6 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
                        self?.tableview.reloadData()
                        self?.presentCropViewController(image: image)
                    }
-                   
-
            }
        }
     
@@ -324,16 +347,16 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
          } else if selectImgname[2] == "" {
              showAlertView(view: self, title: "SOP", msg: "Please enter Invoice No.")
              return
-         } else if selectvender ==  "Jennex" && coil_Challan_to_Jennex.size.width == 0 {
+         } else if (selectvender.contains("Jenex") || selectvender.contains("Jennex")) && coil_Challan_to_Jennex.size.width == 0 {
              showAlertView(view: self, title: "SOP", msg: "Please select Coil Challan To Jennex image")
              return
-         } else if selectvender ==  "Jennex" && challan_from_Jennex.size.width == 0 {
+         } else if (selectvender.contains("Jenex") || selectvender.contains("Jennex")) && challan_from_Jennex.size.width == 0 {
              showAlertView(view: self, title: "SOP", msg: "Please select Challan From Jennex image")
              return
-         } else if selectvender ==  "Jennex" && coil_slipImg.size.width == 0 {
+         } else if (selectvender.contains("Jenex") || selectvender.contains("Jennex")) && coil_slipImg.size.width == 0 {
              showAlertView(view: self, title: "SOP", msg: "Please select Coil Slip image")
              return
-         } else if selectvender ==  "Posco" && packinglistImg.size.width == 0 {
+         } else if (!selectvender.contains("Jenex") && !selectvender.contains("Jennex")) && packinglistImg.size.width == 0 {
             showAlertView(view: self, title: "SOP", msg: "Please select Packing List image")
             return
          }else if tcimg.size.width == 0 {
@@ -344,17 +367,29 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
              return
          }
      }
+        if self.selectRawMaterialID == "" {
+               showAlertView(view: self, title: "SOP", msg: "Please select raw material")
+               return
+        }
+        if selectRowmaterial == "Primer" {
+            let vc = self.storyboard?.instantiateViewController(withIdentifier: "PrimerDetailsUpdateVC") as! PrimerDetailsUpdateVC
+            vc.delegate = self
+            self.navigationController?.pushViewController(vc, animated: true)
+        } else {
+            updateStockto_server_using_APi()
+        }
         
-           updateStockto_server_using_APi()
     }
 
     
     
-    func updateStockto_server_using_APi() {
+    func updateStockto_server_using_APi(tempdict : [String: Any] = [:]) {
         self.loaderView.isHidden = false
         var parameters = [String: Any]()
+        parameters = tempdict
         parameters["type"] = selectRowmaterial
         parameters["vendor"] = selectvender
+        parameters["raw_mateiral_id"] = self.selectRawMaterialID
         
         if selectRowmaterial == "Primer" {
             parameters["batch_no"] = selectImgname[0]
@@ -370,12 +405,12 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
             parameters["weight"] = selectImgname[0]
             parameters["invoice_no"] = selectImgname[1]
             parameters["pipe_wall_thickness"] = selectImgname[2]
-        } else if selectRowmaterial == "Fittings" {
+        } else if selectRowmaterial == "Fittings"  {
             parameters["fitting_type"] = fittingType
             if self.fittingType == "End Plate" || self.fittingType == "Hex Bar 30mm" || self.fittingType == "Weldable Sockets round bar 36mm"  {
                 parameters["weight"] = selectImgname[0]
                 parameters["invoice_no"] = selectImgname[1]
-            }else if self.fittingType == "HR Plate" {
+            } else if self.fittingType == "HR Plate" {
                 parameters["weight"] = selectImgname[0]
                 parameters["invoice_no"] = selectImgname[1]
                 parameters["thickness"] = selectImgname[2]
@@ -415,8 +450,7 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
                                 multipartFormData.append(imgData, withName: "tc", fileName: "\(Date().timeIntervalSince1970).jpeg", mimeType: "image/jpeg")
                             }
                        }
-                    }
-                else if self.selectRowmaterial == "Fittings" {
+                } else if self.selectRowmaterial == "Fittings" {
 
                     if let imgData = self.invoiceImg.jpegData(compressionQuality: 0.4) {
                         multipartFormData.append(imgData, withName: "invoice", fileName: "\(Date().timeIntervalSince1970).jpeg", mimeType: "image/jpeg")
@@ -453,7 +487,7 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
                             multipartFormData.append(imgData, withName: "slip", fileName: "\(Date().timeIntervalSince1970).jpeg", mimeType: "image/jpeg")
                         }
 
-                    } else if self.selectvender == "Posco" {
+                    } else {
                         if let imgData = self.packinglistImg.jpegData(compressionQuality: 0.4) {
                             multipartFormData.append(imgData, withName: "packing_list", fileName: "\(Date().timeIntervalSince1970).jpeg", mimeType: "image/jpeg")
                         }
@@ -490,10 +524,16 @@ class UpdateStockDetailsVC: UIViewController, UIImagePickerControllerDelegate, U
                                     print(dataResponse)
                                     if let apiError = dataResponse?["error"] as? Bool,
                                         !apiError {
-                                        if let data = dataResponse?["message"] as? String  {
-                                            self.showSuccessMsg(msg: data)
+                                        
+                                        if self.selectRowmaterial == "Primer" {
+                                           // print(dataResponse?["bucket_no_array"] as? [String])
+                                            self.showSuccessMsg(msg: "\(dataResponse?["message"] as? String ?? "")\n \(dataResponse?["bucket_no_array"] as? [String] ?? [])")
                                         } else {
-                                            self.showSuccessMsg(msg: dataResponse?["message"] as? String ?? "")
+                                            if let data = dataResponse?["message"] as? String  {
+                                                self.showSuccessMsg(msg: data)
+                                            } else {
+                                                self.showSuccessMsg(msg: dataResponse?["message"] as? String ?? "")
+                                            }
                                         }
                                     }
                                 } catch {
@@ -607,6 +647,17 @@ extension UpdateStockDetailsVC : UITableViewDelegate, UITableViewDataSource {
 
 extension UpdateStockDetailsVC {
     
+    
+    func sendDataonBack(batch: [String], qtyArr: [String], datearr: [String]) {
+        var dic = [String: Any]()
+        for i in 0..<batch.count  {
+            dic["batch_no[\(i)]"] = batch[i]
+            dic["manufacturing_date[\(i)]"] = datearr[i]
+            dic["quantity[\(i)]"] = qtyArr[i]
+        }
+        updateStockto_server_using_APi(tempdict: dic)
+    }
+    
     //MARK: GET VENDER LIST FROM API
     func getLastCoiltAPI() {
         self.loaderView.isHidden = false
@@ -638,7 +689,34 @@ extension UpdateStockDetailsVC {
             }
         }
     }
-
+    
+    
+//    //MARK: GET VENDER LIST FROM API
+//    func getRawMaterialDropDownLsitAPI() {
+//        self.loaderView.isHidden = false
+//         NetwokHandler.get(url: .getRawMaterialDropDownList) { (response, error) in
+//            self.loaderView.isHidden = true
+//            if error != nil {
+//                showAlertView(view: self, title: "Server Alert", msg: error ?? "")
+//            } else {
+//                if let dataResponse = response {
+//                    if let apiError = dataResponse["error"] as? Bool,
+//                        !apiError {
+//                        if let data = dataResponse["data"] as? [String:Any] {
+//                            self.allRawMaterialList = data["raw_material_list"] as? [[String:Any]] ?? []
+//                            for data in self.allRawMaterialList {
+//                                let name = data["name"] as? String ?? ""
+//                                self.rawMaterialList.append(name)
+//                            }
+//                            self.showSelectDropDown()
+//                        }
+//                    } else {
+//                        showAlertView(view: self, title: "Server Alert", msg: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
+//                    }
+//                }
+//            }
+//        }
+//    }
 }
 
 

@@ -14,7 +14,7 @@ class LoginViewController: BaseViewController, UITextFieldDelegate {
     @IBOutlet var emailTextField: UITextField!
     @IBOutlet var passwordTextField: UITextField!
     @IBOutlet var loadingView: UIView!
-   
+    var isforStage22 = Bool()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -39,26 +39,31 @@ class LoginViewController: BaseViewController, UITextFieldDelegate {
     @IBAction func signIn(buttonDidPressed sender: UIButton) {
         if validate() {
             self.loadingView.isHidden = false
+            print("PARAM: == \(generateParams())")
             NetwokHandler.post(url: .login,
                                object: generateParams()) { (response, error) in
-                                self.loadingView.isHidden = true
-                                if error != nil {
-                                    self.show(alertWithTitle: "Server Alert",
-                                              message: error ?? "")
-                                }else {
-                                    // SafeCating reponse
-                                    if let dataResponse = response {
-                                        print(response!)
-                                        if let apiError = dataResponse["error"] as? Bool,
-                                            !apiError {
-                                            self.responseHandler(data: dataResponse)
-                                        }else {
-                                            // if error == true
-                                            self.show(alertWithTitle: "Server Alert",
-                                                      message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
-                                        }
-                                    }
-                                }
+                self.loadingView.isHidden = true
+                if error != nil {
+                    self.show(alertWithTitle: "Server Alert",
+                              message: error ?? "")
+                }else {
+                    // SafeCating reponse
+                    if let dataResponse = response {
+                        print(response!)
+                        if let apiError = dataResponse["error"] as? Bool,
+                           !apiError {
+                            if self.isforStage22 {
+                                self.responseHandlerStage22(data: dataResponse)
+                            } else {
+                                self.responseHandler(data: dataResponse)
+                            }
+                        }else {
+                            // if error == true
+                            self.show(alertWithTitle: "Server Alert",
+                                      message: dataResponse["message"] as? String ?? "Something went wrong, Please try again")
+                        }
+                    }
+                }
             }
         }
     }
@@ -80,9 +85,20 @@ class LoginViewController: BaseViewController, UITextFieldDelegate {
         return true
     }
     
+    
     func generateParams() -> Dictionary {
-        return ["email"     : self.emailTextField.text ?? "",
-                "password"  : self.passwordTextField.text ?? ""]
+        if (self.emailTextField.text ?? "") != "storeuserone" {
+            
+            return ["email"    : self.emailTextField.text ?? "",
+                    "password" : self.passwordTextField.text ?? "",
+                      "from_stage_1_to_21" : (isforStage22 == false ? "true" : "false"),
+            ]
+            
+        } else {
+            return ["email"    : self.emailTextField.text ?? "",
+                    "password" : self.passwordTextField.text ?? ""
+            ]
+        }
     }
     
     
@@ -90,29 +106,62 @@ class LoginViewController: BaseViewController, UITextFieldDelegate {
         if let data = data["data"] as? Dictionary {
             if let userId = data["id"] as? Int {
                 let stageName = data["name"] as? String
-                let stage = data["stages"] as? [[String:Any]] ?? []
-                var prioritystage = Int()
-                if stage.count > 0  {
-                    let priority = stage[0]["priority"] as? Int ?? 0
-                    prioritystage = priority
-                      UserDefaults.standard.set("\(priority)",
-                                              forKey: "kUserStage")
-    //                  UserDefaults.standard.set("1", forKey: "kUserStage")
-                      UserDefaults.standard.set("\(userId)", forKey: "kUserId")
-                      UserDefaults.standard.set(stageName, forKey: "stageName")
-                } else {
-                    prioritystage = 1
-                    UserDefaults.standard.set("1", forKey: "kUserStage")
+                let user_role = data["role"] as? String ?? ""
+                if user_role == "storeuser" {
+                    UserDefaults.standard.set("\(user_role)", forKey: "kUserStage")
                     UserDefaults.standard.set("\(userId)", forKey: "kUserId")
-                }
-                
-                if prioritystage == 1 {
-                    let vc = self.storyboard?.instantiateViewController(withIdentifier: "AddStockVC") as! AddStockVC
+                    let vc = self.storyboard?.instantiateViewController(withIdentifier: "StoreDashBoardVC") as! StoreDashBoardVC
+                    self.navigationController?.isNavigationBarHidden = true
                     self.navigationController?.pushViewController(vc, animated: true)
+                    
                 } else {
-                    self.performSegue(withIdentifier: "LoginToHome",
-                                      sender: nil)
+                    let stage = data["stages"] as? [[String:Any]] ?? []
+                    var prioritystage = Int()
+                    if stage.count > 0  {
+                        let priority = stage[0]["priority"] as? Int ?? 0
+                        prioritystage = priority
+                          UserDefaults.standard.set("\(priority)", forKey: "kUserStage")
+                          UserDefaults.standard.set("\(userId)", forKey: "kUserId")
+                          UserDefaults.standard.set(stageName, forKey: "stageName")
+                    } else {
+                        prioritystage = 1
+                        UserDefaults.standard.set("1", forKey: "kUserStage")
+                        UserDefaults.standard.set("\(userId)", forKey: "kUserId")
+                    }
+                    if prioritystage == 1 {
+                                            
+                        let vc = self.storyboard?.instantiateViewController(withIdentifier: "SelectStage1Option") as! SelectStage1Option
+                        self.navigationController?.pushViewController(vc, animated: true)
+                    } else {
+                        showAlertForSelectPlant(from: self,
+                        oldplantSelect: {
+                            UserDefaults.standard.setValue("oldplant", forKey: "selectedPlant")
+                            self.performSegue(withIdentifier: "LoginToHome",
+                                              sender: nil)
+                        },
+                        newPlantSelect: {
+                            UserDefaults.standard.setValue("newplant", forKey: "selectedPlant")
+                            self.performSegue(withIdentifier: "LoginToHome",
+                                              sender: nil)
+                       })
+                    }
                 }
+            }
+        }
+    }
+    
+    
+    func responseHandlerStage22(data: JSON) {
+        if let data = data["data"] as? Dictionary {
+            if let userId = data["id"] as? Int {
+                let stageName = data["name"] as? String
+//                let role = data["role"] as? String
+                UserDefaults.standard.set("22", forKey: "kUserStage")
+                UserDefaults.standard.set("\(userId)", forKey: "kUserId")
+                let vc = self.storyboard?.instantiateViewController(withIdentifier: "Stage22DashBoardVC") as! Stage22DashBoardVC
+                self.navigationController?.isNavigationBarHidden = true
+                self.navigationController?.pushViewController(vc, animated: true)
+                
             }
         }
     }

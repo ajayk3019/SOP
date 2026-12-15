@@ -20,7 +20,8 @@ class UploadInspectionReportVC: UIViewController, UIImagePickerControllerDelegat
     var code = String()
     var latitutude = String()
     var longitude = String()
-    
+    weak var delegate : ApICallOnHomePage?
+
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,7 +39,7 @@ class UploadInspectionReportVC: UIViewController, UIImagePickerControllerDelegat
          if imgUrlLbl.text == "No Image" {
              showAlertView(view: self, title: "SOP", msg: "Please select inspection image")
          } else {
-            uploadScanWithImage()
+             uploadScanWithImage()
          }
             
     }
@@ -137,7 +138,8 @@ class UploadInspectionReportVC: UIViewController, UIImagePickerControllerDelegat
             "weightofStiffner": "",
             "Weightoffin": "",
             "Weightofpipe": "",
-            "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? ""
+            "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "",
+            "batch_plant": plant_type
         ]
 
         let apiurl = (UrlPaths.uploadBarcode).urlString
@@ -210,6 +212,7 @@ class UploadInspectionReportVC: UIViewController, UIImagePickerControllerDelegat
          let alert = UIAlertController(title: "SOP Alert", message: msg, preferredStyle: .alert)
          let ok = UIAlertAction(title: "OK", style: .default, handler:  { _ in
             self.navigationController?.popViewController(animated: true)
+             self.delegate?.callapi()
           })
          alert.addAction(ok)
          self.present(alert, animated: true)

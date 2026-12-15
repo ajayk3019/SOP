@@ -14,7 +14,7 @@ pod 'SwiftKeychainWrapper'
 pod 'SwiftMoment'
 pod 'DropDown'
 pod 'Alamofire', '~> 4.7'
-
+pod 'SDWebImage'
 
 
 end
