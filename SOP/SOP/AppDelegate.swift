@@ -16,70 +16,25 @@ let APPDELEGATE = UIApplication.shared.delegate as! AppDelegate
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
-    var navigationController: UINavigationController!
+    // The window and the "which screen to open on launch" logic live in SceneDelegate.
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
 
         Thread.sleep(forTimeInterval: 4.0)
-        
-        if #available(iOS 13.0, *) {
-            window?.overrideUserInterfaceStyle = .light
-        }
-        if #available(iOS 15.0, *) {
-            UITableView.appearance().sectionHeaderTopPadding = 0.0
-        }
-        
+
+        UITableView.appearance().sectionHeaderTopPadding = 0.0
         IQKeyboardManager.shared.enable = true
-        if let _ = UserDefaults.standard.object(forKey: "kUserId") {
-            let getStage = UserDefaults.standard.string(forKey: "kUserStage") ?? ""
-            if getStage == "1"  {
-                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "SelectStage1Option") as! SelectStage1Option
-                let homeScreenNavigationVC = UINavigationController.init(rootViewController: homeVC)
-                homeScreenNavigationVC.setNavigationBarHidden(true, animated: false)
-                self.window?.rootViewController = homeScreenNavigationVC
-                self.window?.makeKeyAndVisible()
-                
-            } else if getStage == "22" {
-                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "Stage22DashBoardVC") as! Stage22DashBoardVC
-                let homeScreenNavigationVC = UINavigationController.init(rootViewController: homeVC)
-                homeScreenNavigationVC.setNavigationBarHidden(true, animated: false)
-                self.window?.rootViewController = homeScreenNavigationVC
-                self.window?.makeKeyAndVisible()
-            } else if getStage == "storeuser" {
-                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "StoreDashBoardVC") as! StoreDashBoardVC
-                let homeScreenNavigationVC = UINavigationController.init(rootViewController: homeVC)
-                homeScreenNavigationVC.setNavigationBarHidden(true, animated: false)
-                self.window?.rootViewController = homeScreenNavigationVC
-                self.window?.makeKeyAndVisible()
-            }
-            else {
-                let homeScreenNavigationVC = UINavigationController()
-                let homeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "HomeViewController") as! HomeViewController
-                homeScreenNavigationVC.viewControllers = [homeVC]
-                if #available(iOS 11.0, *) {
-                    homeScreenNavigationVC.navigationBar.prefersLargeTitles = true
-                    homeScreenNavigationVC.navigationBar.largeTitleTextAttributes = [NSAttributedString.Key.foregroundColor : UIColor.white]
-                }
-                homeScreenNavigationVC.navigationBar.barTintColor = #colorLiteral(red: 0.222776711, green: 0.5253188014, blue: 0.6992447376, alpha: 1)
-                homeScreenNavigationVC.navigationBar.backgroundColor = #colorLiteral(red: 0.222776711, green: 0.5253188014, blue: 0.6992447376, alpha: 1)
-                self.window?.rootViewController = homeScreenNavigationVC
-                self.window?.makeKeyAndVisible()
-            }
-        }
         return true
     }
-    
-    
+
+
+    /// Logout: send the user back to the login-type screen.
     func goBackOnLOgin() {
-        
-        let routeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "SelectLoginTypeVC") as! SelectLoginTypeVC
-        self.navigationController = UINavigationController.init(rootViewController: routeVC)
-        self.navigationController.navigationBar.isHidden = true
-//        window = UIWindow.init(frame: CGRect.init(x: 0, y: 0, width: WINDOW_WIDTH, height: WINDOW_HEIGHT))
-        window!.rootViewController = self.navigationController
-        window?.makeKeyAndVisible()
+        let sceneDelegate = UIApplication.shared.connectedScenes
+            .compactMap { $0.delegate as? SceneDelegate }
+            .first
+        sceneDelegate?.showLoginTypeScreen()
     }
 
     func applicationWillResignActive(_ application: UIApplication) {

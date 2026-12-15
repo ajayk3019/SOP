@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1217FC8C216D7B2F190721CC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E05DB81D39075A47B9389C /* SceneDelegate.swift */; };
 		4043B82C2168773E000FE348 /* UrlPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82B2168773E000FE348 /* UrlPaths.swift */; };
 		4043B82E21687816000FE348 /* NetworkHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82D21687816000FE348 /* NetworkHandler.swift */; };
 		4043B8302168891A000FE348 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82F2168891A000FE348 /* BaseViewController.swift */; };
@@ -19,6 +20,7 @@
 		40C1C4CD2166715E000E7B76 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4CB2166715E000E7B76 /* LaunchScreen.storyboard */; };
 		40FFF14A22C13E4900E39584 /* RadiatorVolumeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */; };
 		4D0801202414D12D001A7AF5 /* QualityCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */; };
+		66E5B972D2FAA0B753C377E3 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E05DB81D39075A47B9389C /* SceneDelegate.swift */; };
 		82D730102D2143A3000A17A8 /* SubmitStoreInfoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */; };
 		82D730112D2143A3000A17A8 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82F2168891A000FE348 /* BaseViewController.swift */; };
 		82D730122D2143A3000A17A8 /* ImageCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C92FE22AF40B8500DF61A6 /* ImageCollectionCell.swift */; };
@@ -58,7 +60,6 @@
 		82D730342D2143A3000A17A8 /* ScanHistoryTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4083367121692EC800961076 /* ScanHistoryTableViewCell.swift */; };
 		82D730352D2143A3000A17A8 /* StoreDashBoardVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */; };
 		82D730362D2143A3000A17A8 /* EmployeeDetailsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73B44F52AF2CA2A00A48412 /* EmployeeDetailsVC.swift */; };
-		82D730382D2143A3000A17A8 /* Pods_SOP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA73186D6D499F39B34F0248 /* Pods_SOP.framework */; };
 		82D7303A2D2143A3000A17A8 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4CB2166715E000E7B76 /* LaunchScreen.storyboard */; };
 		82D7303B2D2143A3000A17A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4C92166715E000E7B76 /* Assets.xcassets */; };
 		82D7303C2D2143A3000A17A8 /* 8370-loading.json in Resources */ = {isa = PBXBuildFile; fileRef = B15917DB2552B7C700DAB2E6 /* 8370-loading.json */; };
@@ -114,10 +115,10 @@
 		40C1C4CE2166715E000E7B76 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		40FFF14922C13E4900E39584 /* RadiatorVolumeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadiatorVolumeViewController.swift; sourceTree = "<group>"; };
 		4D08011F2414D12D001A7AF5 /* QualityCheckViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QualityCheckViewController.swift; sourceTree = "<group>"; };
-		623C9554DA3F88E850A794E2 /* Pods-SOP.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.release.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.release.xcconfig"; sourceTree = "<group>"; };
+		65EE5AB9AB11A3D79F3C80DB /* Pods-SOP.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.debug.xcconfig"; sourceTree = "<group>"; };
 		82D730422D2143A3000A17A8 /* SOP copy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SOP copy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		82D730432D2143A3000A17A8 /* SOP copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "SOP copy-Info.plist"; path = "/Users/nehagupta/Desktop/SOP-new live/SOP/SOP copy-Info.plist"; sourceTree = "<absolute>"; };
-		AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.debug.xcconfig"; sourceTree = "<group>"; };
+		922DA27E52E99E9A1480CB50 /* Pods-SOP.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SOP.release.xcconfig"; path = "Pods/Target Support Files/Pods-SOP/Pods-SOP.release.xcconfig"; sourceTree = "<group>"; };
 		B15917D925527E5900DAB2E6 /* NewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewViewController.swift; sourceTree = "<group>"; };
 		B15917DB2552B7C700DAB2E6 /* 8370-loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "8370-loading.json"; sourceTree = "<group>"; };
 		B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadInspectionReportVC.swift; sourceTree = "<group>"; };
@@ -150,6 +151,7 @@
 		B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreDashBoardVC.swift; sourceTree = "<group>"; };
 		B7E981742B6E5127004A68D4 /* StoreTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTableCell.swift; sourceTree = "<group>"; };
 		B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitStoreInfoVC.swift; sourceTree = "<group>"; };
+		E9E05DB81D39075A47B9389C /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		EA73186D6D499F39B34F0248 /* Pods_SOP.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SOP.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -166,7 +168,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				82D730382D2143A3000A17A8 /* Pods_SOP.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -176,8 +177,8 @@
 		1BEFDBE33A529EE601649D07 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */,
-				623C9554DA3F88E850A794E2 /* Pods-SOP.release.xcconfig */,
+				65EE5AB9AB11A3D79F3C80DB /* Pods-SOP.debug.xcconfig */,
+				922DA27E52E99E9A1480CB50 /* Pods-SOP.release.xcconfig */,
 			);
 			name = Pods;
 			sourceTree = "<group>";
@@ -226,6 +227,7 @@
 			children = (
 				B15917DB2552B7C700DAB2E6 /* 8370-loading.json */,
 				40C1C4C22166715C000E7B76 /* AppDelegate.swift */,
+				E9E05DB81D39075A47B9389C /* SceneDelegate.swift */,
 				40C1C4D821667215000E7B76 /* Models */,
 				40C1C4D421667193000E7B76 /* Views */,
 				40C1C4D52166719D000E7B76 /* Controllers */,
@@ -376,11 +378,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 82D7303F2D2143A3000A17A8 /* Build configuration list for PBXNativeTarget "SOP copy" */;
 			buildPhases = (
-				82D7300E2D2143A3000A17A8 /* [CP] Check Pods Manifest.lock */,
 				82D7300F2D2143A3000A17A8 /* Sources */,
 				82D730372D2143A3000A17A8 /* Frameworks */,
 				82D730392D2143A3000A17A8 /* Resources */,
-				82D7303E2D2143A3000A17A8 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -452,45 +452,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		82D7300E2D2143A3000A17A8 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SOP-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		82D7303E2D2143A3000A17A8 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SOP/Pods-SOP-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		9772133E39969B09631CB164 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -577,6 +538,7 @@
 				4083367221692EC800961076 /* ScanHistoryTableViewCell.swift in Sources */,
 				B7E981732B6E45E6004A68D4 /* StoreDashBoardVC.swift in Sources */,
 				B73B44F62AF2CA2A00A48412 /* EmployeeDetailsVC.swift in Sources */,
+				1217FC8C216D7B2F190721CC /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -624,6 +586,7 @@
 				82D730342D2143A3000A17A8 /* ScanHistoryTableViewCell.swift in Sources */,
 				82D730352D2143A3000A17A8 /* StoreDashBoardVC.swift in Sources */,
 				82D730362D2143A3000A17A8 /* EmployeeDetailsVC.swift in Sources */,
+				66E5B972D2FAA0B753C377E3 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -767,7 +730,7 @@
 		};
 		40C1C4D22166715E000E7B76 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */;
+			baseConfigurationReference = 65EE5AB9AB11A3D79F3C80DB /* Pods-SOP.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -794,7 +757,7 @@
 		};
 		40C1C4D32166715E000E7B76 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 623C9554DA3F88E850A794E2 /* Pods-SOP.release.xcconfig */;
+			baseConfigurationReference = 922DA27E52E99E9A1480CB50 /* Pods-SOP.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -821,7 +784,6 @@
 		};
 		82D730402D2143A3000A17A8 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AF210F8E55BDBAD4A2439901 /* Pods-SOP.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -848,7 +810,6 @@
 		};
 		82D730412D2143A3000A17A8 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 623C9554DA3F88E850A794E2 /* Pods-SOP.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
