@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="gGD-7r-h7m">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="gGD-7r-h7m">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -3404,7 +3403,7 @@
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j8W-TX-xnh">
-                                <rect key="frame" x="20" y="310" width="335" height="52"/>
+                                <rect key="frame" x="20" y="420" width="335" height="52"/>
                                 <color key="backgroundColor" red="0.22352941179999999" green="0.52549019610000003" blue="0.69803921570000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="52" id="Dr5-ri-Ngh"/>
@@ -3418,7 +3417,7 @@
                                 </connections>
                             </button>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="15H-fx-nQs">
-                                <rect key="frame" x="0.0" y="220" width="375" height="60"/>
+                                <rect key="frame" x="0.0" y="330" width="375" height="60"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Upload plum Test Image" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Id5-5Y-C1l">
                                         <rect key="frame" x="20" y="5" width="184" height="20.5"/>
@@ -3458,7 +3457,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kQH-lX-3nE">
-                                <rect key="frame" x="0.0" y="90" width="375" height="110"/>
+                                <rect key="frame" x="0.0" y="90" width="375" height="220"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter Weight" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="pM1-mf-P4y">
                                         <rect key="frame" x="20" y="0.0" width="335" height="40"/>
@@ -3476,15 +3475,37 @@
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
                                     </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter DFT Inside" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="dFi-21-InS">
+                                        <rect key="frame" x="20" y="120" width="335" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="dFi-hT-40a"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter DFT Outside" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="dFo-21-OuT">
+                                        <rect key="frame" x="20" y="180" width="335" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="dFo-hT-40a"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                    </textField>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="pM1-mf-P4y" firstAttribute="leading" secondItem="kQH-lX-3nE" secondAttribute="leading" constant="20" id="HDZ-fQ-sV0"/>
                                     <constraint firstAttribute="trailing" secondItem="djI-AL-w69" secondAttribute="trailing" constant="20" id="NrW-IQ-j4H"/>
                                     <constraint firstItem="djI-AL-w69" firstAttribute="leading" secondItem="kQH-lX-3nE" secondAttribute="leading" constant="20" id="PDa-I1-ZgL"/>
-                                    <constraint firstAttribute="height" constant="110" id="QSb-3r-ejC"/>
+                                    <constraint firstAttribute="height" constant="220" id="QSb-3r-ejC"/>
                                     <constraint firstItem="djI-AL-w69" firstAttribute="top" secondItem="pM1-mf-P4y" secondAttribute="bottom" constant="20" id="Vlm-W3-uJ1"/>
                                     <constraint firstAttribute="trailing" secondItem="pM1-mf-P4y" secondAttribute="trailing" constant="20" id="acj-Rs-0Vz"/>
+                                    <constraint firstItem="dFi-21-InS" firstAttribute="leading" secondItem="kQH-lX-3nE" secondAttribute="leading" constant="20" id="dFi-Ld-20a"/>
+                                    <constraint firstAttribute="trailing" secondItem="dFi-21-InS" secondAttribute="trailing" constant="20" id="dFi-Tr-20a"/>
+                                    <constraint firstItem="dFi-21-InS" firstAttribute="top" secondItem="djI-AL-w69" secondAttribute="bottom" constant="20" id="dFi-tP-20a"/>
+                                    <constraint firstItem="dFo-21-OuT" firstAttribute="leading" secondItem="kQH-lX-3nE" secondAttribute="leading" constant="20" id="dFo-Ld-20a"/>
+                                    <constraint firstAttribute="trailing" secondItem="dFo-21-OuT" secondAttribute="trailing" constant="20" id="dFo-Tr-20a"/>
+                                    <constraint firstItem="dFo-21-OuT" firstAttribute="top" secondItem="dFi-21-InS" secondAttribute="bottom" constant="20" id="dFo-tP-20a"/>
                                     <constraint firstItem="pM1-mf-P4y" firstAttribute="top" secondItem="kQH-lX-3nE" secondAttribute="top" id="wfo-6V-dD9"/>
                                 </constraints>
                             </view>
@@ -3524,6 +3545,8 @@
                     <navigationItem key="navigationItem" id="ZsI-2u-sNM"/>
                     <nil key="simulatedTopBarMetrics"/>
                     <connections>
+                        <outlet property="dftInsideText" destination="dFi-21-InS" id="dFi-oU-tL1"/>
+                        <outlet property="dftOutsideText" destination="dFo-21-OuT" id="dFo-oU-tL1"/>
                         <outlet property="enterconfirmweightText" destination="djI-AL-w69" id="ukh-WF-xyj"/>
                         <outlet property="enterweightText" destination="pM1-mf-P4y" id="M8s-9x-6DB"/>
                         <outlet property="imageVwH" destination="Kp0-Hd-CkY" id="Pd1-h9-uBC"/>

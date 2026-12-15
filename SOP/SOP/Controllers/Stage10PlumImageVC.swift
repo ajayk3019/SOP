@@ -36,6 +36,8 @@ class Stage10PlumImageVC: UIViewController, UIImagePickerControllerDelegate, UIN
     @IBOutlet weak var textFieldHeight: NSLayoutConstraint!
     @IBOutlet weak var enterweightText: UITextField!
     @IBOutlet weak var enterconfirmweightText: UITextField!
+    @IBOutlet weak var dftInsideText: UITextField!
+    @IBOutlet weak var dftOutsideText: UITextField!
     weak var delegate : ApICallOnHomePage?
     
     @IBOutlet weak var imageVwH: NSLayoutConstraint!
@@ -87,6 +89,7 @@ class Stage10PlumImageVC: UIViewController, UIImagePickerControllerDelegate, UIN
                 showAlertView(view: self, title: "SOP", msg: "Weight and confirm weight should be same")
                 return
             }
+            // DFT Inside / DFT Outside are optional.
         }
 //        else if enterweightText.text == "" {
 //             showAlertView(view: self, title: "SOP", msg: "Please enter weight")
@@ -191,6 +194,8 @@ class Stage10PlumImageVC: UIViewController, UIImagePickerControllerDelegate, UIN
             "Weightoffin": "",
             "Weightofpipe": "",
             "weight_in": enterweightText.text ?? "",
+            "dft_inside_21": (dftInsideText.text ?? "").trimmingCharacters(in: .whitespaces),
+            "dft_outside_21": (dftOutsideText.text ?? "").trimmingCharacters(in: .whitespaces),
 //            "weight_out": enterweightText.text ?? "",
             "stage_priority"   : UserDefaults.standard.object(forKey: "kUserStage") as? String ?? "",
             "batch_plant": plant_type
