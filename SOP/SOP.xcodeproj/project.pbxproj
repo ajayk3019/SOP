@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		06F31EC25617B661A7CD86CC /* InvoiceListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 372684A71714254360456A07 /* InvoiceListVC.swift */; };
 		1217FC8C216D7B2F190721CC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E05DB81D39075A47B9389C /* SceneDelegate.swift */; };
+		2F9AC33C700F978CE02EB4E8 /* QRCodeViewerVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B18DBDE3D78ABD4B4CBAD6 /* QRCodeViewerVC.swift */; };
 		4043B82C2168773E000FE348 /* UrlPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82B2168773E000FE348 /* UrlPaths.swift */; };
 		4043B82E21687816000FE348 /* NetworkHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82D21687816000FE348 /* NetworkHandler.swift */; };
 		4043B8302168891A000FE348 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4043B82F2168891A000FE348 /* BaseViewController.swift */; };
@@ -64,8 +66,11 @@
 		82D7303B2D2143A3000A17A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4C92166715E000E7B76 /* Assets.xcassets */; };
 		82D7303C2D2143A3000A17A8 /* 8370-loading.json in Resources */ = {isa = PBXBuildFile; fileRef = B15917DB2552B7C700DAB2E6 /* 8370-loading.json */; };
 		82D7303D2D2143A3000A17A8 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40C1C4C62166715C000E7B76 /* Main.storyboard */; };
+		A4AA03996EB9D9A24FC916BB /* InvoiceListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 372684A71714254360456A07 /* InvoiceListVC.swift */; };
+		AD9AA8BF939CDB195BDA2C0E /* InvoiceListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA14073290BEE32FE268900 /* InvoiceListCell.swift */; };
 		B15917DA25527E5900DAB2E6 /* NewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15917D925527E5900DAB2E6 /* NewViewController.swift */; };
 		B15917DC2552B7C700DAB2E6 /* 8370-loading.json in Resources */ = {isa = PBXBuildFile; fileRef = B15917DB2552B7C700DAB2E6 /* 8370-loading.json */; };
+		B239FF2C002F040291AED4AF /* InvoiceListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA14073290BEE32FE268900 /* InvoiceListCell.swift */; };
 		B70612A12908484B00EA695F /* UploadInspectionReportVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70612A02908484A00EA695F /* UploadInspectionReportVC.swift */; };
 		B7063C8C28C906DC008B5BAE /* AddStockVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7063C8B28C906DC008B5BAE /* AddStockVC.swift */; };
 		B711C15B28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B711C15A28C992D500C4434E /* IBdesigable+UIView+Extenstion.swift */; };
@@ -98,9 +103,12 @@
 		B7E981752B6E5127004A68D4 /* StoreTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981742B6E5127004A68D4 /* StoreTableCell.swift */; };
 		B7E981772B6E713C004A68D4 /* SubmitStoreInfoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */; };
 		D686C82F1BF94CCDCB369643 /* Pods_SOP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA73186D6D499F39B34F0248 /* Pods_SOP.framework */; };
+		F0129C798D646685861478DA /* QRCodeViewerVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B18DBDE3D78ABD4B4CBAD6 /* QRCodeViewerVC.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		03B18DBDE3D78ABD4B4CBAD6 /* QRCodeViewerVC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QRCodeViewerVC.swift; sourceTree = "<group>"; };
+		372684A71714254360456A07 /* InvoiceListVC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InvoiceListVC.swift; sourceTree = "<group>"; };
 		4043B82B2168773E000FE348 /* UrlPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrlPaths.swift; sourceTree = "<group>"; };
 		4043B82D21687816000FE348 /* NetworkHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkHandler.swift; sourceTree = "<group>"; };
 		4043B82F2168891A000FE348 /* BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
@@ -151,6 +159,7 @@
 		B7E981722B6E45E6004A68D4 /* StoreDashBoardVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreDashBoardVC.swift; sourceTree = "<group>"; };
 		B7E981742B6E5127004A68D4 /* StoreTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTableCell.swift; sourceTree = "<group>"; };
 		B7E981762B6E713C004A68D4 /* SubmitStoreInfoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitStoreInfoVC.swift; sourceTree = "<group>"; };
+		BCA14073290BEE32FE268900 /* InvoiceListCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InvoiceListCell.swift; sourceTree = "<group>"; };
 		E9E05DB81D39075A47B9389C /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		EA73186D6D499F39B34F0248 /* Pods_SOP.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SOP.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -317,6 +326,9 @@
 				B72D553029673DF400CDE544 /* CheckOutStage22VC.swift */,
 				B7313A0829632EA400BE9C93 /* Stage22TableCell.swift */,
 				B7313A0A29647B9B00BE9C93 /* EnterInvoiceGeneratorVC.swift */,
+				372684A71714254360456A07 /* InvoiceListVC.swift */,
+				BCA14073290BEE32FE268900 /* InvoiceListCell.swift */,
+				03B18DBDE3D78ABD4B4CBAD6 /* QRCodeViewerVC.swift */,
 			);
 			path = "STAGE 22";
 			sourceTree = "<group>";
@@ -539,6 +551,9 @@
 				B7E981732B6E45E6004A68D4 /* StoreDashBoardVC.swift in Sources */,
 				B73B44F62AF2CA2A00A48412 /* EmployeeDetailsVC.swift in Sources */,
 				1217FC8C216D7B2F190721CC /* SceneDelegate.swift in Sources */,
+				A4AA03996EB9D9A24FC916BB /* InvoiceListVC.swift in Sources */,
+				B239FF2C002F040291AED4AF /* InvoiceListCell.swift in Sources */,
+				F0129C798D646685861478DA /* QRCodeViewerVC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -587,6 +602,9 @@
 				82D730352D2143A3000A17A8 /* StoreDashBoardVC.swift in Sources */,
 				82D730362D2143A3000A17A8 /* EmployeeDetailsVC.swift in Sources */,
 				66E5B972D2FAA0B753C377E3 /* SceneDelegate.swift in Sources */,
+				06F31EC25617B661A7CD86CC /* InvoiceListVC.swift in Sources */,
+				AD9AA8BF939CDB195BDA2C0E /* InvoiceListCell.swift in Sources */,
+				2F9AC33C700F978CE02EB4E8 /* QRCodeViewerVC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

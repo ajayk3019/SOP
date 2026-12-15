@@ -63,6 +63,7 @@ enum UrlPaths {
     case getBatchMessage17
     case checkNeedToCheckWeightIn
     case radioRmtrCountS8
+    case invoiceList(Int)
     
     
     var urlString: String {
@@ -196,6 +197,9 @@ enum UrlPaths {
 
         case .getMinMaxvalue(let plant_type):
             return "masters/getMinMaxValue121617.json?batch_plant=\(plant_type)"
+
+        case .invoiceList(let page):
+            return "Masters/invoices.json?page=\(page)"
             
        }
     }

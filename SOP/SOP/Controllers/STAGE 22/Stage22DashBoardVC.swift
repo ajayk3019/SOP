@@ -103,6 +103,12 @@ class Stage22DashBoardVC: BaseViewController, CLLocationManagerDelegate {
     
 
     
+    @IBAction func invoiceListBtnAction(_ sender: UIButton) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "InvoiceListVC") as! InvoiceListVC
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+
+
     @IBAction func logoutBtnAction(_ sender: UIButton) {
         UserDefaults.standard.removeObject(forKey: "stageName")
         UserDefaults.standard.removeObject(forKey: "kUserId")
