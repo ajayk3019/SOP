@@ -160,7 +160,7 @@ extension Stage22DashBoardVC: BarcodeScannerCodeDelegate {
     
     
     func askForRegenerateInvoice() {
-        let alert = UIAlertController(title: "Alert", message: "Invoice for this barcode is not generated yet. Do you want to generate the invoice?", preferredStyle: UIAlertController.Style.alert)
+        let alert = UIAlertController(title: "Alert\n\nScan 2", message: "Invoice for this barcode is not generated yet. Do you want to generate the invoice?", preferredStyle: UIAlertController.Style.alert)
         alert.addAction(UIAlertAction(title: "No", style: UIAlertAction.Style.cancel, handler: nil))
         alert.addAction(UIAlertAction(title: "Yes", style: UIAlertAction.Style.default, handler:  { _ in
             let vc = self.storyboard?.instantiateViewController(withIdentifier: "EnterInvoiceGeneratorVC") as! EnterInvoiceGeneratorVC
